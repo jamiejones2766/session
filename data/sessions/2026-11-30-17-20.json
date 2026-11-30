@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-30",
+ "sets": [],
+ "rounds": [],
+ "steps": [
+  {
+   "key": "2026-11-30:1",
+   "label": "Z2 run 40 min",
+   "spinal": false,
+   "rpe": 5,
+   "sym": null,
+   "t": 1796059240215
+  }
+ ],
+ "pauses": [],
+ "rpe": 4,
+ "back": "fine",
+ "notes": "",
+ "finished": "2026-11-30T17:20:48.058Z",
+ "synced": false
+}
