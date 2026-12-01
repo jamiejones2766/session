@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-01",
+ "sets": [],
+ "rounds": [],
+ "steps": [
+  {
+   "key": "2026-12-01:1",
+   "label": "Warm-up",
+   "spinal": false,
+   "rpe": null,
+   "sym": null,
+   "t": 1796159471138
+  },
+  {
+   "key": "2026-12-01:2",
+   "label": "Run 1 - 4 RAW laps",
+   "spinal": false,
+   "rpe": 6,
+   "sym": null,
+   "t": 1796159471736
+  },
+  {
+   "key": "2026-12-01:3",
+   "label": "SkiErg 500 m",
+   "spinal": false,
+   "rpe": 6,
+   "sym": null,
+   "t": 1796159474022
+  },
+  {
+   "key": "2026-12-01:4",
+   "label": "Run 2 - 4 RAW laps",
+   "spinal": false,
+   "rpe": 7,
+   "sym": null,
+   "t": 1796159475531
+  },
+  {
+   "key": "2026-12-01:5",
+   "label": "Burpee broad jumps 40 m",
+   "spinal": true,
+   "rpe": 7,
+   "sym": 0,
+   "t": 1796159477293
+  },
+  {
+   "key": "2026-12-01:6",
+   "label": "Run 3 - 4 RAW laps",
+   "spinal": false,
+   "rpe": 7,
+   "sym": null,
+   "t": 1796159480913
+  },
+  {
+   "key": "2026-12-01:7",
+   "label": "Wall balls x 50",
+   "spinal": true,
+   "rpe": 6,
+   "sym": 0,
+   "t": 1796159483277
+  },
+  {
+   "key": "2026-12-01:8",
+   "label": "Cooldown",
+   "spinal": false,
+   "rpe": null,
+   "sym": null,
+   "t": 1796159485745
+  }
+ ],
+ "pauses": [],
+ "rpe": 7,
+ "back": "fine",
+ "notes": "Ski I did 5 round of 30s given the distances I was pulling \n117 127 127 128 128 \nBear in mind it was from a dead stop which wouldn't happen in doubles \n\nBbj I did 4x12.5. Took me 40s and I rested for 30 (I may even have been 5 you'll have to do the math \nWbs felt really good 10reps 25s rest ",
+ "finished": "2026-12-01T21:13:11.532Z",
+ "synced": false
+}
