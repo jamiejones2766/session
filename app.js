@@ -25,6 +25,7 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retur
 let blockState = load("jj-block-state", SEED);
 let history = load("jj-sessions", []);
 let plan = expandRoutines(load("jj-plan", null));
+mergeMovements(plan);
 let planMeta = load("jj-plan-meta", { at: null, ok: null, why: "" });
 let cfg = load("jj-sync-cfg", { owner: "jamiejones2766", repo: "session", token: "" });
 let session = { date: new Date().toISOString().slice(0, 10), sets: [], rounds: [], steps: [], pauses: [], rpe: null, back: null, notes: "" };
@@ -97,6 +98,30 @@ function expandRoutines(p) {
   return p;
 }
 
+/* ── plan-driven movement list ──
+   plan.json can carry a top-level "movements" array. On every plan load it is
+   merged into the phone's stored list (jj-block-state): new ids are added;
+   for ids already on the phone, name/reps/sets/spinal follow the plan but the
+   stored working kg is kept, so logged progress is never overwritten. ── */
+function mergeMovements(p) {
+  if (!p || !Array.isArray(p.movements)) return;
+  if (!blockState || !Array.isArray(blockState.movements)) blockState = { movements: [] };
+  let changed = false;
+  for (const pm of p.movements) {
+    if (!pm || !pm.id) continue;
+    const m = blockState.movements.find((x) => x.id === pm.id);
+    if (!m) {
+      blockState.movements.push({ id: pm.id, name: pm.name || pm.id, kg: +pm.kg || 0, reps: +pm.reps || 1, sets: +pm.sets || 1, spinal: !!pm.spinal });
+      changed = true;
+      continue;
+    }
+    for (const f of ["name", "reps", "sets", "spinal"]) {
+      if (pm[f] !== undefined && m[f] !== pm[f]) { m[f] = pm[f]; changed = true; }
+    }
+  }
+  if (changed) save("jj-block-state", blockState);
+}
+
 /* ── plan freshness ──
    The old fetchPlan swallowed every failure when silent=true, so a stale plan
    and a current one looked identical on screen. Now every attempt records its
@@ -119,6 +144,7 @@ async function fetchPlan(silent) {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     plan = expandRoutines(await r.json());
+    mergeMovements(plan);
     save("jj-plan", plan);
     planMeta = { at: Date.now(), ok: true, why: "" };
     save("jj-plan-meta", planMeta);
@@ -423,9 +449,9 @@ function moveCard(m, showLast) {
         <button class="stepbtn" onclick="A.bump('${m.id}','reps',1)">+</button>
       </div>
     </div>
-    ${m.spinal ? `
-    <div class="rpelab">Effort — required</div>
+    <div class="rpelab">Effort${m.spinal ? " — required" : ""}</div>
     <div class="rperow">${[5, 6, 7, 8, 9, 10].map((n) => `<button class="rpebtn ${sel(n)}" onclick="A.rpe('${m.id}',${n})">${n}</button>`).join("")}</div>
+    ${m.spinal ? `
     <div class="rpelab">Symptom — required <span class="rpehint">0 = nothing</span></div>
     <div class="rperow">${[0, 1, 2, 3, 4, 5].map((n) => `<button class="rpebtn ${selSym(n)}" onclick="A.sym('${m.id}',${n})">${n}</button>`).join("")}</div>` : ""}
     <button class="big" ${m.spinal && (rpe == null || sym == null) ? "disabled" : ""} onclick="A.logSet('${m.id}')">LOG SET — ${kg} kg × ${reps}</button>
