@@ -5105,7 +5105,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK. PURPOSE: find working weights at RPE 6 for the main lower lifts so 27 Dec starts from real numbers. Deliberately light on eccentric leg volume - Tignes from Sat 19. Ramp method: sets at the target reps, adding load each set, until a set moves fast with 4+ reps in reserve; that is the working weight. No grinding. Symptom RPE >2 = stop that exercise for the day. Missing symptom log = 0."
+          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK - LOWER. PURPOSE: find working weights at RPE 6 so 27 Dec starts from real numbers. Deliberately light on eccentric leg volume - Tignes from Sat 19. RAMP: sets at the target reps, adding load each set, until a set moves fast with 4+ reps in reserve; that is the working weight. No grinding. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes not the lower back, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0."
         },
         {
           "type": "step",
@@ -5114,28 +5114,16 @@
           "secs": 480
         },
         {
-          "type": "step",
-          "label": "Deadlift machine - ramp to 3 x 5 @ RPE 6",
-          "detail": "Ramp sets of 5, adding load each set, until a set moves fast with 4+ in reserve. Then 3x5 there. 2 min rest. Log the working weight. SPINAL CHECKPOINT every set.",
-          "secs": 900,
-          "rpe": true,
-          "spinal": true
+          "type": "movement",
+          "id": "dlmachine"
         },
         {
-          "type": "step",
-          "label": "Belt squat - ramp to 3 x 8 @ RPE 6",
-          "detail": "2 s lowering, no slower. 2 min rest. Log the working weight. SPINAL CHECKPOINT.",
-          "secs": 840,
-          "rpe": true,
-          "spinal": true
+          "type": "movement",
+          "id": "beltsquat"
         },
         {
-          "type": "step",
-          "label": "Hip thrust - ramp to 3 x 8 @ RPE 6",
-          "detail": "Ribs down, finish with the glutes, not by arching the lower back. 90 s rest. Log the working weight. SPINAL CHECKPOINT.",
-          "secs": 600,
-          "rpe": true,
-          "spinal": true
+          "type": "movement",
+          "id": "hipthrust"
         },
         {
           "type": "step",
@@ -5182,7 +5170,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. Ramp method as Monday. Log every working weight."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve."
         },
         {
           "type": "step",
@@ -5191,39 +5179,24 @@
           "secs": 360
         },
         {
-          "type": "step",
-          "label": "Seated chest press (machine) - ramp to 3 x 8 @ RPE 6",
-          "detail": "2 min rest. Log the working weight.",
-          "secs": 720,
-          "rpe": true
+          "type": "movement",
+          "id": "chestpress"
         },
         {
-          "type": "step",
-          "label": "Lat pulldown (weighted machine) - ramp to 3 x 8 @ RPE 6",
-          "detail": "2 min rest. Log the working weight.",
-          "secs": 720,
-          "rpe": true
+          "type": "movement",
+          "id": "latpull"
         },
         {
-          "type": "step",
-          "label": "Seated shoulder press (machine) - ramp to 3 x 8 @ RPE 6",
-          "detail": "90 s rest. Log the working weight.",
-          "secs": 600,
-          "rpe": true
+          "type": "movement",
+          "id": "shpress"
         },
         {
-          "type": "step",
-          "label": "Chest-supported seated row - ramp to 3 x 10 @ RPE 6",
-          "detail": "90 s rest. Log the working weight.",
-          "secs": 600,
-          "rpe": true
+          "type": "movement",
+          "id": "csrow"
         },
         {
-          "type": "step",
-          "label": "Pull-ups 3 x 5",
-          "detail": "Bodyweight. 90 s rest. Note reps in reserve.",
-          "secs": 420,
-          "rpe": true
+          "type": "movement",
+          "id": "pullup"
         },
         {
           "type": "step",
@@ -5687,5 +5660,71 @@
         "text": "PROGRESSION: log total time per station + whether the last third holds vs the first. Lunge/WB targets across the 3 weeks - wk1 lunge 130 m / WB 150 (committed); wk2 and wk3 set OFF wk1's actual fade (provisional lunge 165->200, WB 240->300). Last third >15% slower than the first, or symptom RPE >2, = HOLD the step rather than climbing. WB step-1 is 150 in-chain - deliberately below the old standalone ladder's 175, because the ball now arrives pre-fatigued from the whole chain."
       }
     ]
-  }
+  },
+  "movements": [
+    {
+      "id": "dlmachine",
+      "name": "Deadlift Machine",
+      "kg": 40,
+      "reps": 5,
+      "sets": 3,
+      "spinal": true
+    },
+    {
+      "id": "beltsquat",
+      "name": "Belt Squat",
+      "kg": 60,
+      "reps": 8,
+      "sets": 3,
+      "spinal": true
+    },
+    {
+      "id": "hipthrust",
+      "name": "Hip Thrust",
+      "kg": 40,
+      "reps": 8,
+      "sets": 3,
+      "spinal": true
+    },
+    {
+      "id": "chestpress",
+      "name": "Seated Chest Press (machine)",
+      "kg": 30,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "latpull",
+      "name": "Lat Pulldown",
+      "kg": 40,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "shpress",
+      "name": "Seated Shoulder Press (machine)",
+      "kg": 20,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "csrow",
+      "name": "Chest-Supported Seated Row",
+      "kg": 30,
+      "reps": 10,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "pullup",
+      "name": "Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "sets": 3,
+      "spinal": false
+    }
+  ]
 }
