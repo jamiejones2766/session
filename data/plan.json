@@ -1,5 +1,5 @@
 {
-  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, INTRO WEEK + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. Stimulus race: Hybrid Games Liverpool, Male Solo, Sat 27 Feb 2027 (LEX, 15:20) - no taper. Block plan in project doc claude/Olympia_2027_Block_Plan.md. INTRO (brought forward 11 Dec): Fri 11 lower (find RPE 6 weights) / Sat 12 upper (find RPE 6 weights) / Sun 13 easy run 40 optional / Mon 14 lower 2nd exposure / Tue 15 easy 40 / Wed 16 upper 2nd exposure / Thu 17 easy 35 + strides / Fri 18 off. TIGNES 19-26 Dec: no plan. Next: strength block from Sun 27 Dec (4 wks volume, 3 wks heavy, reserve deload only if a trigger fires). LOGGING RULE (11 Dec): plate-loaded machines are logged as plates on the loading horns only, never including the machine's own starting resistance; pin-stack machines log the stack number.",
+  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, INTRO WEEK + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. Stimulus race: Hybrid Games Liverpool, Male Solo, Sat 27 Feb 2027 (LEX, 15:20) - no taper. Block plan in project doc claude/Olympia_2027_Block_Plan.md. INTRO (brought forward 11 Dec): Fri 11 lower (find RPE 6 weights) / Sat 12 upper (find RPE 6 weights) / Sun 13 easy run 40 optional / Mon 14 lower 2nd exposure / Tue 15 easy 40 / Wed 16 upper 2nd exposure / Thu 17 easy 35 + strides / Fri 18 off. TIGNES 19-26 Dec: no plan. Next: strength block from Sun 27 Dec (4 wks volume, 3 wks heavy, reserve deload only if a trigger fires). LOGGING RULE (11 Dec): plate-loaded machines are logged as plates on the loading horns only, never including the machine's own starting resistance; pin-stack machines log the stack number. BELT RULE (11 Dec): deadlift machine belt on at effort 7+ only. Weighted accessories are logged as set-logger lifts (kg x reps), not timed steps.",
   "anchors": {
     "set_on": "2026-09-27 (CP 266->292 after Preston 10k; threshold pace 5:15->5:00; LTHR 178 confirmed; max HR 194)",
     "source": "CP 292 = Stryd auto-CP after Preston 10k 27 Sep: chip 49:35, avg 288 W / NP 289 for ~50 min, on legs 2 days off the wk1 chain (not tapered), hilly (96 m) and windy (17.5 km/h mean). Hill/wind watts are real work, so NOT discounted for CP. Adopted 27 Sep. Verification: Thu 1 Oct 3x10 @ 280-288 W - HR >182 in rep 2 at <=285 W drops the TRAINING anchor to 285. LTHR 178 confirmed on steady effort (km 3-6 at 174-177, 45-min best HR 177.6).",
@@ -5105,7 +5105,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK - LOWER (2nd exposure; 1st was Fri 11). PURPOSE: confirm working weights before 27 Dec. Light eccentric leg volume - Tignes from Sat 19. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Fri 11. Progression: if all 3 sets on Fri 11 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0. MONDAY LOADS (from Fri 11 log, all symptom 0): Deadlift machine 70 kg plates x5 - only one set at 70 on Friday (60, 60, 70 all effort 6), so 3x5 at 70; if set 1 is effort 5 or below, sets 2-3 at 75. Belt squat 85 kg plates x8 - Friday 80 x8 x3 at effort 6/5/5, so +5. Hip thrust 20 kg plates x8 - Friday 30 was effort 8, 20 x2 at effort 6, so repeat 20. Split squat stays bodyweight 2x6 (Friday felt ~2). Calf raise: Smith with a 10 kg plate each side. Pallof: cable 'power' mode 7.5."
+          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK - LOWER (2nd exposure; 1st was Fri 11). PURPOSE: confirm working weights before 27 Dec. Light eccentric leg volume - Tignes from Sat 19. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Fri 11. Progression: if all 3 sets on Fri 11 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0. MONDAY LOADS (from Fri 11 log, all symptom 0): Deadlift machine 70 kg plates x5 - only one set at 70 on Friday (60, 60, 70 all effort 6), so 3x5 at 70; if set 1 is effort 5 or below, sets 2-3 at 75. Belt squat 85 kg plates x8 - Friday 80 x8 x3 at effort 6/5/5, so +5. Hip thrust 20 kg plates x8 - Friday 30 was effort 8, 20 x2 at effort 6, so repeat 20. Split squat stays bodyweight 2x6 (Friday felt ~2). Calf raise: Smith with a 10 kg plate each side. Pallof: cable 'power' mode 7.5. BELT RULE (agreed 11 Dec): on the deadlift machine, belt on for working sets at effort 7 or above (about 80%+); effort 6 sets stay beltless, so belted numbers only compare with belted numbers. Monday at 70 for effort 6 = no belt. ACCESSORIES: split squat, calf raise and Pallof are in the set logger now - log kg and reps like the main lifts (split squat kg = added load, 0 for bodyweight)."
         },
         {
           "type": "step",
@@ -5126,24 +5126,16 @@
           "id": "hipthrust"
         },
         {
-          "type": "step",
-          "label": "Split squat 2 x 6/side, bodyweight",
-          "detail": "Not Bulgarian. Small on purpose (Tignes). SPINAL CHECKPOINT.",
-          "secs": 300,
-          "rpe": true,
-          "spinal": true
+          "type": "movement",
+          "id": "splitsquat"
         },
         {
-          "type": "step",
-          "label": "Standing calf raise 3 x 12",
-          "detail": "60 s rest.",
-          "secs": 300
+          "type": "movement",
+          "id": "calfraise"
         },
         {
-          "type": "step",
-          "label": "Cable Pallof press 2 x 10/side",
-          "detail": "2 s hold.",
-          "secs": 240
+          "type": "movement",
+          "id": "pallof"
         }
       ]
     },
@@ -5170,7 +5162,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER AT RAW (first time on the RAW upper machines; Sat 12 was at a normal gym). PURPOSE: set RAW upper working weights before 27 Dec. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER AT RAW (first time on the RAW upper machines; Sat 12 was at a normal gym). PURPOSE: set RAW upper working weights before 27 Dec. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps."
         },
         {
           "type": "step",
@@ -5199,16 +5191,16 @@
           "id": "pullup"
         },
         {
-          "type": "step",
-          "label": "Cable face pull 2 x 15",
-          "detail": "60 s rest.",
-          "secs": 240
+          "type": "movement",
+          "id": "facepull"
         },
         {
-          "type": "step",
-          "label": "Cable triceps pushdown 2 x 12 + cable curl 2 x 12",
-          "detail": "60 s rest.",
-          "secs": 420
+          "type": "movement",
+          "id": "pushdown"
+        },
+        {
+          "type": "movement",
+          "id": "cablecurl"
         }
       ]
     },
@@ -5379,7 +5371,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0)."
+          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0). ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps."
         },
         {
           "type": "step",
@@ -5408,16 +5400,16 @@
           "id": "pullup"
         },
         {
-          "type": "step",
-          "label": "Cable face pull 2 x 15",
-          "detail": "60 s rest.",
-          "secs": 240
+          "type": "movement",
+          "id": "facepull_og"
         },
         {
-          "type": "step",
-          "label": "Triceps pushdown 2 x 12 + curl 2 x 12",
-          "detail": "60 s rest.",
-          "secs": 420
+          "type": "movement",
+          "id": "pushdown_og"
+        },
+        {
+          "type": "movement",
+          "id": "curl_og"
         }
       ]
     },
@@ -5869,6 +5861,78 @@
       "kg": 40,
       "reps": 10,
       "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "splitsquat",
+      "name": "Split Squat (kg = added load)",
+      "kg": 0,
+      "reps": 6,
+      "sets": 2,
+      "spinal": true
+    },
+    {
+      "id": "calfraise",
+      "name": "Smith Calf Raise (plates only)",
+      "kg": 20,
+      "reps": 12,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "pallof",
+      "name": "Cable Pallof Press (stack, per side)",
+      "kg": 7.5,
+      "reps": 10,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "facepull",
+      "name": "Cable Face Pull (stack)",
+      "kg": 10,
+      "reps": 15,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "pushdown",
+      "name": "Cable Triceps Pushdown (stack)",
+      "kg": 20,
+      "reps": 12,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "cablecurl",
+      "name": "Cable Curl (stack)",
+      "kg": 15,
+      "reps": 12,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "facepull_og",
+      "name": "Face Pull (other gym)",
+      "kg": 10,
+      "reps": 15,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "pushdown_og",
+      "name": "Triceps Pushdown (other gym)",
+      "kg": 20,
+      "reps": 12,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "curl_og",
+      "name": "Curl (other gym)",
+      "kg": 15,
+      "reps": 12,
+      "sets": 2,
       "spinal": false
     }
   ]
