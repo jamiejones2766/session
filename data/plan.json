@@ -5165,12 +5165,12 @@
       ]
     },
     "2026-12-16": {
-      "title": "Upper - intro week (2nd)",
+      "title": "Upper - RAW (1st on machines)",
       "rpe": "6",
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER (2nd exposure; 1st was Sat 12). PURPOSE: confirm working weights before 27 Dec. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Sat 12. Progression: if all 3 sets on Sat 12 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. Chest press, shoulder press and row are plate-loaded: log plates on both horns combined, never the machine's own resistance. Lat pulldown is the Selection pin-stack lat machine: log the stack number."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER AT RAW (first time on the RAW upper machines; Sat 12 was at a normal gym). PURPOSE: set RAW upper working weights before 27 Dec. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest."
         },
         {
           "type": "step",
@@ -5374,34 +5374,34 @@
       ]
     },
     "2026-12-12": {
-      "title": "Upper - intro week",
+      "title": "Upper - normal gym",
       "rpe": "6",
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 12 DEC (brought forward from Wed 16). OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. Chest press, shoulder press and row are plate-loaded: log plates on both horns combined, never the machine's own resistance. Lat pulldown is the Selection pin-stack lat machine: log the stack number."
+          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0)."
         },
         {
           "type": "step",
           "label": "Warm-up 6 min",
-          "detail": "3 min easy row, band pull-apart 2x15, band dislocates 2x10.",
+          "detail": "3 min easy row or bike, band pull-apart 2x15.",
           "secs": 360
         },
         {
           "type": "movement",
-          "id": "chestpress"
+          "id": "dbbench"
         },
         {
           "type": "movement",
-          "id": "latpull"
+          "id": "gymlat"
         },
         {
           "type": "movement",
-          "id": "shpress"
+          "id": "dbshpress"
         },
         {
           "type": "movement",
-          "id": "csrow"
+          "id": "gymrow"
         },
         {
           "type": "movement",
@@ -5415,7 +5415,7 @@
         },
         {
           "type": "step",
-          "label": "Cable triceps pushdown 2 x 12 + cable curl 2 x 12",
+          "label": "Triceps pushdown 2 x 12 + curl 2 x 12",
           "detail": "60 s rest.",
           "secs": 420
         }
@@ -5836,6 +5836,38 @@
       "name": "Pull Up (kg = added load)",
       "kg": 0,
       "reps": 5,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "dbbench",
+      "name": "DB Bench Press (kg per DB)",
+      "kg": 22,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "gymlat",
+      "name": "Lat Pulldown (other gym)",
+      "kg": 50,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "dbshpress",
+      "name": "Seated DB Shoulder Press (kg per DB)",
+      "kg": 18,
+      "reps": 8,
+      "sets": 3,
+      "spinal": false
+    },
+    {
+      "id": "gymrow",
+      "name": "Seated Cable Row (other gym)",
+      "kg": 40,
+      "reps": 10,
       "sets": 3,
       "spinal": false
     }
