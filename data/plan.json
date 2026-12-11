@@ -5170,7 +5170,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER (2nd exposure; 1st was Sat 12). PURPOSE: confirm working weights before 27 Dec. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Sat 12. Progression: if all 3 sets on Sat 12 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. All four upper machines are plate-loaded: log plates on both horns combined, never the machine's own resistance."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER (2nd exposure; 1st was Sat 12). PURPOSE: confirm working weights before 27 Dec. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Sat 12. Progression: if all 3 sets on Sat 12 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. Chest press, shoulder press and row are plate-loaded: log plates on both horns combined, never the machine's own resistance. Lat pulldown is the Selection pin-stack lat machine: log the stack number."
         },
         {
           "type": "step",
@@ -5379,7 +5379,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 12 DEC (brought forward from Wed 16). OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. All four upper machines are plate-loaded: log plates on both horns combined, never the machine's own resistance."
+          "text": "SAT 12 DEC (brought forward from Wed 16). OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve. Chest press, shoulder press and row are plate-loaded: log plates on both horns combined, never the machine's own resistance. Lat pulldown is the Selection pin-stack lat machine: log the stack number."
         },
         {
           "type": "step",
@@ -5809,7 +5809,7 @@
     },
     {
       "id": "latpull",
-      "name": "Lat Pulldown (plates only)",
+      "name": "Lat Pulldown (pin stack)",
       "kg": 40,
       "reps": 8,
       "sets": 3,
