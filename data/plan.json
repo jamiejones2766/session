@@ -5162,7 +5162,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER AT RAW (first time on the RAW upper machines; Sat 12 was at a normal gym). PURPOSE: set RAW upper working weights before 27 Dec. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER AT RAW (first time on the RAW upper machines; Sat 12 was at a normal gym). PURPOSE: set RAW upper working weights before 27 Dec. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms."
         },
         {
           "type": "step",
@@ -5189,6 +5189,14 @@
         {
           "type": "movement",
           "id": "pullup"
+        },
+        {
+          "type": "movement",
+          "id": "dblatraise"
+        },
+        {
+          "type": "movement",
+          "id": "dber"
         },
         {
           "type": "movement",
@@ -5371,7 +5379,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0). ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps."
+          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0). ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms."
         },
         {
           "type": "step",
@@ -5398,6 +5406,14 @@
         {
           "type": "movement",
           "id": "pullup"
+        },
+        {
+          "type": "movement",
+          "id": "dblatraise"
+        },
+        {
+          "type": "movement",
+          "id": "dber"
         },
         {
           "type": "movement",
@@ -5932,6 +5948,22 @@
       "name": "Curl (other gym)",
       "kg": 15,
       "reps": 12,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "dblatraise",
+      "name": "DB Lateral Raise (kg per DB)",
+      "kg": 4,
+      "reps": 15,
+      "sets": 2,
+      "spinal": false
+    },
+    {
+      "id": "dber",
+      "name": "Side-lying DB External Rotation (per side)",
+      "kg": 2,
+      "reps": 15,
       "sets": 2,
       "spinal": false
     }
