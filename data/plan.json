@@ -1,5 +1,5 @@
 {
-  "week": "PLAN 14 - 26 DEC 2026 - OLYMPIA BLOCK, INTRO WEEK + TIGNES. A race: HYROX London Olympia, Men's Open solo, Thu 29 / Fri 30 Apr 2027. Stimulus race: Hybrid Games Liverpool, Male Solo, Sat 27 Feb 2027 (LEX, 15:20) - no taper. Block plan in project doc claude/Olympia_2027_Block_Plan.md. INTRO WEEK: Mon 14 lower (deadlift machine, belt squat, hip thrust - find RPE 6 working weights) / Tue 15 easy run 40 / Wed 16 upper (machine chest press, lat pulldown, machine shoulder press, chest-supported row, pull-ups) / Thu 17 easy 35 + strides / Fri 18 off. Light eccentric leg volume on purpose before skiing. TIGNES 19-26 Dec: no plan. Next: strength block from Sun 27 Dec (4 wks volume, 3 wks heavy, reserve deload only if a trigger fires).",
+  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, INTRO WEEK + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. Stimulus race: Hybrid Games Liverpool, Male Solo, Sat 27 Feb 2027 (LEX, 15:20) - no taper. Block plan in project doc claude/Olympia_2027_Block_Plan.md. INTRO (brought forward 11 Dec): Fri 11 lower (find RPE 6 weights) / Sat 12 upper (find RPE 6 weights) / Sun 13 easy run 40 optional / Mon 14 lower 2nd exposure / Tue 15 easy 40 / Wed 16 upper 2nd exposure / Thu 17 easy 35 + strides / Fri 18 off. TIGNES 19-26 Dec: no plan. Next: strength block from Sun 27 Dec (4 wks volume, 3 wks heavy, reserve deload only if a trigger fires).",
   "anchors": {
     "set_on": "2026-09-27 (CP 266->292 after Preston 10k; threshold pace 5:15->5:00; LTHR 178 confirmed; max HR 194)",
     "source": "CP 292 = Stryd auto-CP after Preston 10k 27 Sep: chip 49:35, avg 288 W / NP 289 for ~50 min, on legs 2 days off the wk1 chain (not tapered), hilly (96 m) and windy (17.5 km/h mean). Hill/wind watts are real work, so NOT discounted for CP. Adopted 27 Sep. Verification: Thu 1 Oct 3x10 @ 280-288 W - HR >182 in rep 2 at <=285 W drops the TRAINING anchor to 285. LTHR 178 confirmed on steady effort (km 3-6 at 174-177, 45-min best HR 177.6).",
@@ -5100,12 +5100,12 @@
       ]
     },
     "2026-12-14": {
-      "title": "Lower - intro week",
+      "title": "Lower - intro week (2nd)",
       "rpe": "6",
       "blocks": [
         {
           "type": "note",
-          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK - LOWER. PURPOSE: find working weights at RPE 6 so 27 Dec starts from real numbers. Deliberately light on eccentric leg volume - Tignes from Sat 19. RAMP: sets at the target reps, adding load each set, until a set moves fast with 4+ reps in reserve; that is the working weight. No grinding. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes not the lower back, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0."
+          "text": "MON 14 DEC. OLYMPIA BLOCK, INTRO WEEK - LOWER (2nd exposure; 1st was Fri 11). PURPOSE: confirm working weights before 27 Dec. Light eccentric leg volume - Tignes from Sat 19. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Fri 11. Progression: if all 3 sets on Fri 11 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0."
         },
         {
           "type": "step",
@@ -5165,12 +5165,12 @@
       ]
     },
     "2026-12-16": {
-      "title": "Upper - intro week",
+      "title": "Upper - intro week (2nd)",
       "rpe": "6",
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, INTRO WEEK - UPPER (2nd exposure; 1st was Sat 12). PURPOSE: confirm working weights before 27 Dec. SECOND EXPOSURE: no ramp to find loads - warm-up sets only, then 3 working sets starting from the weight logged on Sat 12. Progression: if all 3 sets on Sat 12 were effort 6 or below (and symptom 0 on spinal lifts), add one step (+5 kg lower / +2.5 kg upper); otherwise repeat the weight. Target effort 6-7. Still no grinding. LOGGING: log the 3 working sets only. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve."
         },
         {
           "type": "step",
@@ -5322,6 +5322,119 @@
         {
           "type": "note",
           "text": "26 DEC. Tignes, 19-26 Dec. Skiing is the training. No plan. Readiness/HRV/sleep ignored for load comparisons (altitude ~2,100 m)."
+        }
+      ]
+    },
+    "2026-12-11": {
+      "title": "Lower - intro week",
+      "rpe": "6",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "FRI 11 DEC (brought forward from Mon 14). OLYMPIA BLOCK, INTRO WEEK - LOWER. PURPOSE: find working weights at RPE 6 so 27 Dec starts from real numbers. Deliberately light on eccentric leg volume - Tignes from Sat 19. RAMP: sets at the target reps, adding load each set, until a set moves fast with 4+ reps in reserve; that is the working weight. No grinding. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Deadlift machine 3x5, 2 min rest. Belt squat 3x8, 2 s lowering, 2 min rest. Hip thrust 3x8, ribs down, finish with the glutes not the lower back, 90 s rest. Symptom RPE >2 = stop that lift for the day. Missing symptom log = 0."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 8 min",
+          "detail": "4 min easy bike, glute bridge 2x10, dead bug 2x6/side, bodyweight squat 2x8.",
+          "secs": 480
+        },
+        {
+          "type": "movement",
+          "id": "dlmachine"
+        },
+        {
+          "type": "movement",
+          "id": "beltsquat"
+        },
+        {
+          "type": "movement",
+          "id": "hipthrust"
+        },
+        {
+          "type": "step",
+          "label": "Split squat 2 x 6/side, bodyweight",
+          "detail": "Not Bulgarian. Small on purpose (Tignes). SPINAL CHECKPOINT.",
+          "secs": 300,
+          "rpe": true,
+          "spinal": true
+        },
+        {
+          "type": "step",
+          "label": "Standing calf raise 3 x 12",
+          "detail": "60 s rest.",
+          "secs": 300
+        },
+        {
+          "type": "step",
+          "label": "Cable Pallof press 2 x 10/side",
+          "detail": "2 s hold.",
+          "secs": 240
+        }
+      ]
+    },
+    "2026-12-12": {
+      "title": "Upper - intro week",
+      "rpe": "6",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "SAT 12 DEC (brought forward from Wed 16). OLYMPIA BLOCK, INTRO WEEK - UPPER. PURPOSE: find working weights at RPE 6 for the main upper lifts. Normal upper volume - it won't affect skiing. RAMP as Monday. LOGGING: tap a lift to open the set logger. Ramp sets are NOT logged; log the 3 working sets only (kg, reps, effort; spinal lifts also need symptom). The working kg becomes the lift's starting load for 27 Dec. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0), 90 s rest, note reps in reserve."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 6 min",
+          "detail": "3 min easy row, band pull-apart 2x15, band dislocates 2x10.",
+          "secs": 360
+        },
+        {
+          "type": "movement",
+          "id": "chestpress"
+        },
+        {
+          "type": "movement",
+          "id": "latpull"
+        },
+        {
+          "type": "movement",
+          "id": "shpress"
+        },
+        {
+          "type": "movement",
+          "id": "csrow"
+        },
+        {
+          "type": "movement",
+          "id": "pullup"
+        },
+        {
+          "type": "step",
+          "label": "Cable face pull 2 x 15",
+          "detail": "60 s rest.",
+          "secs": 240
+        },
+        {
+          "type": "step",
+          "label": "Cable triceps pushdown 2 x 12 + cable curl 2 x 12",
+          "detail": "60 s rest.",
+          "secs": 420
+        }
+      ]
+    },
+    "2026-12-13": {
+      "title": "Easy run 40 min (optional)",
+      "rpe": "3",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "SUN 13 DEC. Optional. PURPOSE: easy volume the day after upper; legs one day further from Friday's lower. 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. If legs are sore from Friday, make it 30 min or skip."
+        },
+        {
+          "type": "step",
+          "label": "Easy run 40 min",
+          "detail": "210-230 W. HR check only.",
+          "secs": 2400,
+          "rpe": true
         }
       ]
     }
