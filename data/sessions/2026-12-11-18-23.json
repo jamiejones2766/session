@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-11",
+ "sets": [
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine",
+   "kg": 60,
+   "reps": 5,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011109206
+  },
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine",
+   "kg": 60,
+   "reps": 5,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011195636
+  },
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine",
+   "kg": 70,
+   "reps": 5,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011319806
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011431945
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 5,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011688383
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 5,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797011690082
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 30,
+   "reps": 8,
+   "rpe": 8,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797012095319
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797012315408
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797012481543
+  }
+ ],
+ "rounds": [],
+ "steps": [
+  {
+   "key": "2026-12-11:5",
+   "label": "Split squat 2 x 6/side, bodyweight",
+   "spinal": true,
+   "rpe": 5,
+   "sym": 0,
+   "t": 1797012735945
+  },
+  {
+   "key": "2026-12-11:6",
+   "label": "Standing calf raise 3 x 12",
+   "spinal": false,
+   "rpe": null,
+   "sym": null,
+   "t": 1797012941614
+  },
+  {
+   "key": "2026-12-11:7",
+   "label": "Cable Pallof press 2 x 10/side",
+   "spinal": false,
+   "rpe": null,
+   "sym": null,
+   "t": 1797013365016
+  }
+ ],
+ "pauses": [
+  {
+   "label": "step sequence",
+   "at": "2026-12-11T18:09:53.739Z",
+   "entries": [
+    {
+     "atPhase": "countdown",
+     "durS": 16
+    }
+   ],
+   "totalS": 16,
+   "completed": false
+  }
+ ],
+ "rpe": 5,
+ "back": "fine",
+ "notes": "",
+ "finished": "2026-12-11T18:23:09.983Z",
+ "synced": false
+}
