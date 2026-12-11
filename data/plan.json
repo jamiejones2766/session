@@ -5777,7 +5777,7 @@
   "movements": [
     {
       "id": "dlmachine",
-      "name": "Deadlift Machine",
+      "name": "Deadlift Machine (plates only)",
       "kg": 40,
       "reps": 5,
       "sets": 3,
