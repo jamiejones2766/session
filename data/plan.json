@@ -5793,7 +5793,7 @@
     },
     {
       "id": "hipthrust",
-      "name": "Hip Thrust",
+      "name": "Hip Thrust (plates only)",
       "kg": 40,
       "reps": 8,
       "sets": 3,
