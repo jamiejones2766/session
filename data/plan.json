@@ -5162,13 +5162,17 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, UPPER AT RAW. PURPOSE: train - straight into working sets at the loads below, effort 6-7. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms. ELBOWS (11-12 Dec): pronated (overhand) pull-ups and standard curls hurt the outer elbow - neutral grip only for pull-ups, pulldowns and curls (V-bar/neutral handles, hammer or rope curls)."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, UPPER AT RAW. PURPOSE: train - straight into working sets at the loads below, effort 6-7. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE: side-lying DB external rotation 2x15/side at 2 kg, elbow tucked on a towel - done straight after the warm-up so it never gets cut (it got cut on 12 Dec). DB lateral raise 2x15 at 5 kg (4 kg was effort 6 on 12 Dec), to shoulder height only, slow - done straight after the shoulder press, not before it, so the press is not pre-tired. Set 5 kg on the stepper before the first set. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms. ELBOWS (11-12 Dec): pronated (overhand) pull-ups and standard curls hurt the outer elbow - neutral grip only for pull-ups, pulldowns and curls (V-bar/neutral handles, hammer or rope curls)."
         },
         {
           "type": "step",
           "label": "Warm-up 6 min",
-          "detail": "3 min easy row, band pull-apart 2x15, band dislocates 2x10.",
+          "detail": "3 min easy row, band pull-apart 2x15 (arms at chest height), band row 2x15. No band dislocates (they take the arm overhead and behind).",
           "secs": 360
+        },
+        {
+          "type": "movement",
+          "id": "dber"
         },
         {
           "type": "movement",
@@ -5184,19 +5188,15 @@
         },
         {
           "type": "movement",
+          "id": "dblatraise"
+        },
+        {
+          "type": "movement",
           "id": "csrow"
         },
         {
           "type": "movement",
           "id": "pullup"
-        },
-        {
-          "type": "movement",
-          "id": "dblatraise"
-        },
-        {
-          "type": "movement",
-          "id": "dber"
         },
         {
           "type": "movement",
