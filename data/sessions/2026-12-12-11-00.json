@@ -1,223 +1,223 @@
 {
- "date": "2026-12-12",
- "sets": [
-  {
-   "id": "dbbench",
-   "name": "DB Bench Press (kg per DB)",
-   "kg": 27,
-   "reps": 8,
-   "rpe": null,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071026050
-  },
-  {
-   "id": "dbbench",
-   "name": "DB Bench Press (kg per DB)",
-   "kg": 27,
-   "reps": 8,
-   "rpe": null,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071027000
-  },
-  {
-   "id": "dbbench",
-   "name": "DB Bench Press (kg per DB)",
-   "kg": 27,
-   "reps": 8,
-   "rpe": null,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071170679
-  },
-  {
-   "id": "dbshpress",
-   "name": "Seated DB Shoulder Press (kg per DB)",
-   "kg": 18,
-   "reps": 8,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071503713
-  },
-  {
-   "id": "dbshpress",
-   "name": "Seated DB Shoulder Press (kg per DB)",
-   "kg": 18,
-   "reps": 8,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071504288
-  },
-  {
-   "id": "dbshpress",
-   "name": "Seated DB Shoulder Press (kg per DB)",
-   "kg": 18,
-   "reps": 8,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071504711
-  },
-  {
-   "id": "gymrow",
-   "name": "Seated Cable Row (other gym)",
-   "kg": 55,
-   "reps": 10,
-   "rpe": 6,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071733965
-  },
-  {
-   "id": "gymrow",
-   "name": "Seated Cable Row (other gym)",
-   "kg": 60,
-   "reps": 10,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071819112
-  },
-  {
-   "id": "gymrow",
-   "name": "Seated Cable Row (other gym)",
-   "kg": 60,
-   "reps": 10,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797071985914
-  },
-  {
-   "id": "pullup",
-   "name": "Neutral-grip Pull Up (kg = added load)",
-   "kg": 0,
-   "reps": 5,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072350710
-  },
-  {
-   "id": "pullup",
-   "name": "Neutral-grip Pull Up (kg = added load)",
-   "kg": 0,
-   "reps": 5,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072352027
-  },
-  {
-   "id": "pullup",
-   "name": "Neutral-grip Pull Up (kg = added load)",
-   "kg": 0,
-   "reps": 5,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072352477
-  },
-  {
-   "id": "gymlat",
-   "name": "Lat Pulldown (other gym, neutral handle)",
-   "kg": 50,
-   "reps": 8,
-   "rpe": 6,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072650446
-  },
-  {
-   "id": "gymlat",
-   "name": "Lat Pulldown (other gym, neutral handle)",
-   "kg": 50,
-   "reps": 8,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072651312
-  },
-  {
-   "id": "gymlat",
-   "name": "Lat Pulldown (other gym, neutral handle)",
-   "kg": 50,
-   "reps": 8,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072652352
-  },
-  {
-   "id": "dblatraise",
-   "name": "DB Lateral Raise (kg per DB)",
-   "kg": 4,
-   "reps": 15,
-   "rpe": 6,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072763465
-  },
-  {
-   "id": "dblatraise",
-   "name": "DB Lateral Raise (kg per DB)",
-   "kg": 4,
-   "reps": 15,
-   "rpe": 6,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072827106
-  },
-  {
-   "id": "facepull_og",
-   "name": "Face Pull (other gym)",
-   "kg": 15,
-   "reps": 15,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797072917487
-  },
-  {
-   "id": "facepull_og",
-   "name": "Face Pull (other gym)",
-   "kg": 15,
-   "reps": 15,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797073086246
-  },
-  {
-   "id": "pushdown_og",
-   "name": "Triceps Pushdown (other gym)",
-   "kg": 15,
-   "reps": 12,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797073091421
-  },
-  {
-   "id": "pushdown_og",
-   "name": "Triceps Pushdown (other gym)",
-   "kg": 15,
-   "reps": 12,
-   "rpe": 7,
-   "sym": null,
-   "spinal": false,
-   "t": 1797073222586
-  }
- ],
- "rounds": [],
- "steps": [],
- "pauses": [],
- "rpe": 7,
- "back": "fine",
- "notes": "DB bench was 26 but you go up in increments \n\nRan out of time ",
- "finished": "2026-12-12T11:00:58.641Z",
- "synced": false
+  "date": "2026-12-12",
+  "sets": [
+    {
+      "id": "dbbench",
+      "name": "DB Bench Press (kg per DB)",
+      "kg": 26,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071026050
+    },
+    {
+      "id": "dbbench",
+      "name": "DB Bench Press (kg per DB)",
+      "kg": 26,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071027000
+    },
+    {
+      "id": "dbbench",
+      "name": "DB Bench Press (kg per DB)",
+      "kg": 26,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071170679
+    },
+    {
+      "id": "dbshpress",
+      "name": "Seated DB Shoulder Press (kg per DB)",
+      "kg": 18,
+      "reps": 8,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071503713
+    },
+    {
+      "id": "dbshpress",
+      "name": "Seated DB Shoulder Press (kg per DB)",
+      "kg": 18,
+      "reps": 8,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071504288
+    },
+    {
+      "id": "dbshpress",
+      "name": "Seated DB Shoulder Press (kg per DB)",
+      "kg": 18,
+      "reps": 8,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071504711
+    },
+    {
+      "id": "gymrow",
+      "name": "Seated Cable Row (other gym)",
+      "kg": 55,
+      "reps": 10,
+      "rpe": 6,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071733965
+    },
+    {
+      "id": "gymrow",
+      "name": "Seated Cable Row (other gym)",
+      "kg": 60,
+      "reps": 10,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071819112
+    },
+    {
+      "id": "gymrow",
+      "name": "Seated Cable Row (other gym)",
+      "kg": 60,
+      "reps": 10,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797071985914
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072350710
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072352027
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072352477
+    },
+    {
+      "id": "gymlat",
+      "name": "Lat Pulldown (other gym, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": 6,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072650446
+    },
+    {
+      "id": "gymlat",
+      "name": "Lat Pulldown (other gym, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072651312
+    },
+    {
+      "id": "gymlat",
+      "name": "Lat Pulldown (other gym, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072652352
+    },
+    {
+      "id": "dblatraise",
+      "name": "DB Lateral Raise (kg per DB)",
+      "kg": 4,
+      "reps": 15,
+      "rpe": 6,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072763465
+    },
+    {
+      "id": "dblatraise",
+      "name": "DB Lateral Raise (kg per DB)",
+      "kg": 4,
+      "reps": 15,
+      "rpe": 6,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072827106
+    },
+    {
+      "id": "facepull_og",
+      "name": "Face Pull (other gym)",
+      "kg": 15,
+      "reps": 15,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797072917487
+    },
+    {
+      "id": "facepull_og",
+      "name": "Face Pull (other gym)",
+      "kg": 15,
+      "reps": 15,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797073086246
+    },
+    {
+      "id": "pushdown_og",
+      "name": "Triceps Pushdown (other gym)",
+      "kg": 15,
+      "reps": 12,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797073091421
+    },
+    {
+      "id": "pushdown_og",
+      "name": "Triceps Pushdown (other gym)",
+      "kg": 15,
+      "reps": 12,
+      "rpe": 7,
+      "sym": null,
+      "spinal": false,
+      "t": 1797073222586
+    }
+  ],
+  "rounds": [],
+  "steps": [],
+  "pauses": [],
+  "rpe": 7,
+  "back": "fine",
+  "notes": "DB bench was 26 but you go up in increments \n\nRan out of time ",
+  "finished": "2026-12-12T11:00:58.641Z",
+  "synced": false
 }
