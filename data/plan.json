@@ -5853,7 +5853,8 @@
       "kg": 22,
       "reps": 8,
       "sets": 3,
-      "spinal": false
+      "spinal": false,
+      "step": 2
     },
     {
       "id": "gymlat",
@@ -5869,7 +5870,8 @@
       "kg": 18,
       "reps": 8,
       "sets": 3,
-      "spinal": false
+      "spinal": false,
+      "step": 2
     },
     {
       "id": "gymrow",
@@ -5957,7 +5959,8 @@
       "kg": 4,
       "reps": 15,
       "sets": 2,
-      "spinal": false
+      "spinal": false,
+      "step": 1
     },
     {
       "id": "dber",
@@ -5965,7 +5968,8 @@
       "kg": 2,
       "reps": 15,
       "sets": 2,
-      "spinal": false
+      "spinal": false,
+      "step": 1
     }
   ]
 }
