@@ -1,5 +1,5 @@
 {
-  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, PRE-TIGNES + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (new PB; stretch sub-1:23:30, floor beat Birmingham 1:26:39). No other races before Olympia (Hybrid Games dropped 11 Dec). Block plan: project doc claude/Olympia_2027_Block_Plan.md. PRE-TIGNES (no load-finding, just train): Fri 11 lower at RAW (done) / Sat 12 upper at a normal gym / Sun 13 easy run 40 optional / Mon 14 lower / Tue 15 easy 40 / Wed 16 upper at RAW / Thu 17 easy 35 + strides / Fri 18 off. TIGNES 19-26 Dec: no plan. NEXT: strength block from Sun 27 Dec - 4 wks volume, then 4 wks heavy to 21 Feb, then 6 wks run build from 22 Feb. No gym testing: progress is read from logged working sets. Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: deadlift machine belt on at effort 7+ only. Weighted accessories are set-logger lifts (kg x reps).",
+  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, PRE-TIGNES + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (new PB; stretch sub-1:23:30, floor beat Birmingham 1:26:39). No other races before Olympia (Hybrid Games dropped 11 Dec). Block plan: project doc claude/Olympia_2027_Block_Plan.md. PRE-TIGNES (no load-finding, just train): Fri 11 lower at RAW (done) / Sat 12 upper at a normal gym / Sun 13 easy run 40 optional / Mon 14 lower / Tue 15 easy 40 / Wed 16 upper at RAW / Thu 17 easy 35 + strides / Fri 18 off. TIGNES 19-26 Dec: no plan. NEXT: strength block from Sun 27 Dec - 4 wks volume, then 4 wks heavy to 21 Feb, then 6 wks run build from 22 Feb. No gym testing: progress is read from logged working sets. Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: deadlift machine belt on at effort 7+ only. Weighted accessories are set-logger lifts (kg x reps). ELBOWS: neutral grip only for pull-ups, pulldowns and curls.",
   "anchors": {
     "set_on": "2026-09-27 (CP 266->292 after Preston 10k; threshold pace 5:15->5:00; LTHR 178 confirmed; max HR 194)",
     "source": "CP 292 = Stryd auto-CP after Preston 10k 27 Sep: chip 49:35, avg 288 W / NP 289 for ~50 min, on legs 2 days off the wk1 chain (not tapered), hilly (96 m) and windy (17.5 km/h mean). Hill/wind watts are real work, so NOT discounted for CP. Adopted 27 Sep. Verification: Thu 1 Oct 3x10 @ 280-288 W - HR >182 in rep 2 at <=285 W drops the TRAINING anchor to 285. LTHR 178 confirmed on steady effort (km 3-6 at 174-177, 45-min best HR 177.6).",
@@ -5162,7 +5162,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "WED 16 DEC. OLYMPIA BLOCK, UPPER AT RAW. PURPOSE: train - straight into working sets at the loads below, effort 6-7. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms."
+          "text": "WED 16 DEC. OLYMPIA BLOCK, UPPER AT RAW. PURPOSE: train - straight into working sets at the loads below, effort 6-7. STARTING LOADS (from JJ's numbers 11 Dec, taken about two steps under his 8-rep figures to land near RPE 6): Chest press 40 kg plates (both horns; usual ~50); Lat pulldown (pin stack) 55 (62 x 8 usual); Shoulder press 20 kg plates (25 x 8 usual); Chest-supported row: no number yet, ramp to RPE 6; Pull-ups 3x5 bodyweight (kg = 0). Warm-up sets, then 3 working sets. If the first working set is effort 5 or below, go up one step for sets 2-3; if 8+, come down one. Set each lift's kg with the stepper before the first set (the app only stores kg once a set is logged). LOGGING: 3 working sets only. Chest press, shoulder press and row are plate-loaded: plates on both horns combined. Lat pulldown is the Selection pin-stack lat machine: stack number. CUES: Chest press, lat pulldown 3x8, 2 min rest. Shoulder press 3x8, 90 s rest. Chest-supported row 3x10, 90 s rest. ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms. ELBOWS (11-12 Dec): pronated (overhand) pull-ups and standard curls hurt the outer elbow - neutral grip only for pull-ups, pulldowns and curls (V-bar/neutral handles, hammer or rope curls)."
         },
         {
           "type": "step",
@@ -5379,7 +5379,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0). ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms."
+          "text": "SAT 12 DEC. UPPER AT A NORMAL GYM (not RAW). PURPOSE: a general upper session at RPE 6-7. These lifts are logged under their own names so they never mix with RAW machine history; RAW upper loads are set on Wed 16. STARTING LOADS (from JJ's numbers 11 Dec: bench 1RM 85, DB shoulder press 22 kg x 8): DB bench 22 kg per DB; DB shoulder press 18 kg per DB; lat pulldown and cable row ramp to RPE 6-7 on whatever stack they have. If the first working set is effort 5 or below, go up one step; if 8+, come down one. LOGGING: 3 working sets per lift. CUES: Bench, pulldown 3x8, 2 min rest. Shoulder press back supported, 3x8, 90 s rest. Cable row 3x10, chest up, no lean back, 90 s rest. Pull-ups 3x5 bodyweight (kg = 0). ACCESSORIES: face pull, pushdown and curl are in the set logger now - log kg and reps. SHOULDERS (3 Bankart repairs; limited overhead range; shoulders fatigue fast): never push the arm into out-to-the-side-and-rotated-back (no behind-the-neck pressing or pulldowns, no deep fly stretch, no dips). Shoulder press: neutral grip where the handles allow, press slightly in front of the face, stop where the elbows would have to go behind the ears - do not chase full lockout overhead. Lat pulldown: to the front only, let the arms stay a little forward at the top. SHOULDER ENDURANCE (new): DB lateral raise 2x15 to shoulder height only, light, slow; side-lying DB external rotation 2x15/side, elbow tucked on a towel. Goal is reps, not load - stop each set 2-3 reps before the burn turns into form loss. Both lifts are DB-based so numbers compare across gyms. ELBOWS (11-12 Dec): pronated (overhand) pull-ups and standard curls hurt the outer elbow - neutral grip only for pull-ups, pulldowns and curls (V-bar/neutral handles, hammer or rope curls)."
         },
         {
           "type": "step",
@@ -5817,7 +5817,7 @@
     },
     {
       "id": "latpull",
-      "name": "Lat Pulldown (pin stack)",
+      "name": "Lat Pulldown (pin stack, neutral handle)",
       "kg": 40,
       "reps": 8,
       "sets": 3,
@@ -5841,7 +5841,7 @@
     },
     {
       "id": "pullup",
-      "name": "Pull Up (kg = added load)",
+      "name": "Neutral-grip Pull Up (kg = added load)",
       "kg": 0,
       "reps": 5,
       "sets": 3,
@@ -5857,7 +5857,7 @@
     },
     {
       "id": "gymlat",
-      "name": "Lat Pulldown (other gym)",
+      "name": "Lat Pulldown (other gym, neutral handle)",
       "kg": 50,
       "reps": 8,
       "sets": 3,
@@ -5921,7 +5921,7 @@
     },
     {
       "id": "cablecurl",
-      "name": "Cable Curl (stack)",
+      "name": "Hammer/Rope Curl (stack)",
       "kg": 15,
       "reps": 12,
       "sets": 2,
@@ -5945,7 +5945,7 @@
     },
     {
       "id": "curl_og",
-      "name": "Curl (other gym)",
+      "name": "Hammer/Rope Curl (other gym)",
       "kg": 15,
       "reps": 12,
       "sets": 2,
