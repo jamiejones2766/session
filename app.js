@@ -111,11 +111,11 @@ function mergeMovements(p) {
     if (!pm || !pm.id) continue;
     const m = blockState.movements.find((x) => x.id === pm.id);
     if (!m) {
-      blockState.movements.push({ id: pm.id, name: pm.name || pm.id, kg: +pm.kg || 0, reps: +pm.reps || 1, sets: +pm.sets || 1, spinal: !!pm.spinal });
+      blockState.movements.push({ id: pm.id, name: pm.name || pm.id, kg: +pm.kg || 0, reps: +pm.reps || 1, sets: +pm.sets || 1, spinal: !!pm.spinal, ...(pm.step ? { step: +pm.step } : {}) });
       changed = true;
       continue;
     }
-    for (const f of ["name", "reps", "sets", "spinal"]) {
+    for (const f of ["name", "reps", "sets", "spinal", "step"]) {
       if (pm[f] !== undefined && m[f] !== pm[f]) { m[f] = pm[f]; changed = true; }
     }
   }
@@ -280,6 +280,15 @@ window.A = {
     store[id] = Math.max(0, +((store[id] ?? m[field]) + delta).toFixed(1));
     render();
   },
+  typeKg(id) {
+    const m = blockState.movements.find((x) => x.id === id);
+    const v = window.prompt("Weight (kg)", String(editKg[id] ?? m.kg));
+    if (v === null) return;
+    const n = parseFloat(String(v).replace(",", "."));
+    if (!isFinite(n) || n < 0) return;
+    editKg[id] = +n.toFixed(2);
+    render();
+  },
   togglePlan() { planOpen = !planOpen; render(); },
   rpe(id, n) { editRpe[id] = n; render(); },
   sym(id, n) { editSym[id] = n; render(); },
@@ -439,9 +448,9 @@ function moveCard(m, showLast) {
   <div class="logger">
     <div class="steprow">
       <div class="stepper">
-        <button class="stepbtn" onclick="A.bump('${m.id}','kg',${m.kg < 10 ? -0.5 : -2.5})">−</button>
-        <div><div class="stepval">${kg}</div><div class="steplbl">kg</div></div>
-        <button class="stepbtn" onclick="A.bump('${m.id}','kg',${m.kg < 10 ? 0.5 : 2.5})">+</button>
+        <button class="stepbtn" onclick="A.bump('${m.id}','kg',-${m.step || (m.kg < 10 ? 0.5 : 2.5)})">−</button>
+        <div onclick="A.typeKg('${m.id}')"><div class="stepval">${kg}</div><div class="steplbl">kg · tap to type</div></div>
+        <button class="stepbtn" onclick="A.bump('${m.id}','kg',${m.step || (m.kg < 10 ? 0.5 : 2.5)})">+</button>
       </div>
       <div class="stepper">
         <button class="stepbtn" onclick="A.bump('${m.id}','reps',-1)">−</button>
