@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-15",
+ "sets": [
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine (plates only)",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797357928636
+  },
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine (plates only)",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358047975
+  },
+  {
+   "id": "dlmachine",
+   "name": "Deadlift Machine (plates only)",
+   "kg": 80,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358178201
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat (plates only)",
+   "kg": 100,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358353543
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat (plates only)",
+   "kg": 100,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358497034
+  },
+  {
+   "id": "beltsquat",
+   "name": "Belt Squat (plates only)",
+   "kg": 100,
+   "reps": 8,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358615956
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358915433
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358916285
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358916467
+  },
+  {
+   "id": "hipthrust",
+   "name": "Hip Thrust (plates only)",
+   "kg": 20,
+   "reps": 8,
+   "rpe": 6,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797358917400
+  },
+  {
+   "id": "splitsquat",
+   "name": "Split Squat (kg = added load)",
+   "kg": 0,
+   "reps": 6,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797359106680
+  },
+  {
+   "id": "calfraise",
+   "name": "Smith Calf Raise (plates only)",
+   "kg": 20,
+   "reps": 12,
+   "rpe": null,
+   "sym": null,
+   "spinal": false,
+   "t": 1797359221452
+  },
+  {
+   "id": "splitsquat",
+   "name": "Split Squat (kg = added load)",
+   "kg": 0,
+   "reps": 6,
+   "rpe": 7,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797359229238
+  },
+  {
+   "id": "splitsquat",
+   "name": "Split Squat (kg = added load)",
+   "kg": 0,
+   "reps": 6,
+   "rpe": 8,
+   "sym": 0,
+   "spinal": true,
+   "t": 1797359341592
+  },
+  {
+   "id": "calfraise",
+   "name": "Smith Calf Raise (plates only)",
+   "kg": 30,
+   "reps": 12,
+   "rpe": null,
+   "sym": null,
+   "spinal": false,
+   "t": 1797359769602
+  },
+  {
+   "id": "calfraise",
+   "name": "Smith Calf Raise (plates only)",
+   "kg": 30,
+   "reps": 12,
+   "rpe": null,
+   "sym": null,
+   "spinal": false,
+   "t": 1797359772303
+  },
+  {
+   "id": "calfraise",
+   "name": "Smith Calf Raise (plates only)",
+   "kg": 30,
+   "reps": 12,
+   "rpe": 6,
+   "sym": null,
+   "spinal": false,
+   "t": 1797360047160
+  },
+  {
+   "id": "calfraise",
+   "name": "Smith Calf Raise (plates only)",
+   "kg": 30,
+   "reps": 12,
+   "rpe": 6,
+   "sym": null,
+   "spinal": false,
+   "t": 1797360049660
+  },
+  {
+   "id": "pallof",
+   "name": "Cable Pallof Press (stack, per side)",
+   "kg": 7.5,
+   "reps": 10,
+   "rpe": 6,
+   "sym": null,
+   "spinal": false,
+   "t": 1797360059344
+  },
+  {
+   "id": "pallof",
+   "name": "Cable Pallof Press (stack, per side)",
+   "kg": 7.5,
+   "reps": 10,
+   "rpe": 6,
+   "sym": null,
+   "spinal": false,
+   "t": 1797360059861
+  }
+ ],
+ "rounds": [],
+ "steps": [],
+ "pauses": [],
+ "rpe": 6,
+ "back": "fine",
+ "notes": "Where rhe sets have gone over its a mis click ",
+ "finished": "2026-12-15T18:41:17.288Z",
+ "synced": false
+}
