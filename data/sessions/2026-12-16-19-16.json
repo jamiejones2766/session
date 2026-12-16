@@ -6,7 +6,7 @@
       "name": "Chest Press (plates only)",
       "kg": 40,
       "reps": 8,
-      "rpe": null,
+      "rpe": 6,
       "sym": null,
       "spinal": false,
       "t": 1797444000000
@@ -16,7 +16,7 @@
       "name": "Chest Press (plates only)",
       "kg": 40,
       "reps": 8,
-      "rpe": null,
+      "rpe": 6,
       "sym": null,
       "spinal": false,
       "t": 1797444150000
@@ -26,7 +26,7 @@
       "name": "Chest Press (plates only)",
       "kg": 40,
       "reps": 8,
-      "rpe": null,
+      "rpe": 6,
       "sym": null,
       "spinal": false,
       "t": 1797444300000
@@ -76,7 +76,7 @@
       "name": "Shoulder Press (plates only)",
       "kg": 30,
       "reps": 8,
-      "rpe": null,
+      "rpe": 6,
       "sym": null,
       "spinal": false,
       "t": 1797445050000
@@ -86,7 +86,7 @@
       "name": "Shoulder Press (plates only)",
       "kg": 30,
       "reps": 8,
-      "rpe": null,
+      "rpe": 6,
       "sym": null,
       "spinal": false,
       "t": 1797445200000
@@ -237,7 +237,7 @@
   "pauses": [],
   "rpe": null,
   "back": null,
-  "notes": "RECONSTRUCTED from JJ's recall at 19:16 - the app lost the live session when closed. Loads are as recalled; reps are the planned reps (not confirmed); effort not recorded. Plate lifts are both horns combined: chest press 20/side = 40, row 20/side = 40, shoulder press 10/side then 15/side x2 = 20, 30, 30. Face pull 20 on the RAW cable. Side-lying external rotation not done (second session running). ",
+  "notes": "RECONSTRUCTED from JJ's recall at 19:16 - the app lost the live session when closed. Loads are as recalled; reps are the planned reps (not confirmed); effort not recorded. Plate lifts are both horns combined: chest press 20/side = 40, row 20/side = 40, shoulder press 10/side then 15/side x2 = 20, 30, 30. Face pull 20 on the RAW cable. Side-lying external rotation not done (second session running). JJ (19:18): chest press and shoulder press both felt easy, effort 6 (shoulder press effort applied to the two 30 kg sets). Missed external rotation because of time - coaching 18:00-19:00.",
   "finished": true,
   "synced": true,
   "reconstructed": true
