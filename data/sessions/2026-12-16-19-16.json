@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-16",
+  "sets": [
+    {
+      "id": "chestpress",
+      "name": "Chest Press (plates only)",
+      "kg": 40,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444000000
+    },
+    {
+      "id": "chestpress",
+      "name": "Chest Press (plates only)",
+      "kg": 40,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444150000
+    },
+    {
+      "id": "chestpress",
+      "name": "Chest Press (plates only)",
+      "kg": 40,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444300000
+    },
+    {
+      "id": "latpull",
+      "name": "Lat Pulldown (pin stack, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444450000
+    },
+    {
+      "id": "latpull",
+      "name": "Lat Pulldown (pin stack, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444600000
+    },
+    {
+      "id": "latpull",
+      "name": "Lat Pulldown (pin stack, neutral handle)",
+      "kg": 50,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444750000
+    },
+    {
+      "id": "shpress",
+      "name": "Shoulder Press (plates only)",
+      "kg": 20,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797444900000
+    },
+    {
+      "id": "shpress",
+      "name": "Shoulder Press (plates only)",
+      "kg": 30,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445050000
+    },
+    {
+      "id": "shpress",
+      "name": "Shoulder Press (plates only)",
+      "kg": 30,
+      "reps": 8,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445200000
+    },
+    {
+      "id": "csrow",
+      "name": "Chest-Supported Row (plates only)",
+      "kg": 40,
+      "reps": 10,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445350000
+    },
+    {
+      "id": "csrow",
+      "name": "Chest-Supported Row (plates only)",
+      "kg": 40,
+      "reps": 10,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445500000
+    },
+    {
+      "id": "csrow",
+      "name": "Chest-Supported Row (plates only)",
+      "kg": 40,
+      "reps": 10,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445650000
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445800000
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797445950000
+    },
+    {
+      "id": "pullup",
+      "name": "Neutral-grip Pull Up (kg = added load)",
+      "kg": 0,
+      "reps": 5,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446100000
+    },
+    {
+      "id": "dblatraise",
+      "name": "DB Lateral Raise (kg per DB)",
+      "kg": 4,
+      "reps": 15,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446250000
+    },
+    {
+      "id": "dblatraise",
+      "name": "DB Lateral Raise (kg per DB)",
+      "kg": 4,
+      "reps": 15,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446400000
+    },
+    {
+      "id": "facepull",
+      "name": "Cable Face Pull (stack)",
+      "kg": 20,
+      "reps": 15,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446550000
+    },
+    {
+      "id": "facepull",
+      "name": "Cable Face Pull (stack)",
+      "kg": 20,
+      "reps": 15,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446700000
+    },
+    {
+      "id": "pushdown",
+      "name": "Cable Triceps Pushdown (stack)",
+      "kg": 15,
+      "reps": 12,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797446850000
+    },
+    {
+      "id": "pushdown",
+      "name": "Cable Triceps Pushdown (stack)",
+      "kg": 15,
+      "reps": 12,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797447000000
+    },
+    {
+      "id": "cablecurl",
+      "name": "Hammer/Rope Curl (stack)",
+      "kg": 12.5,
+      "reps": 12,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797447150000
+    },
+    {
+      "id": "cablecurl",
+      "name": "Hammer/Rope Curl (stack)",
+      "kg": 12.5,
+      "reps": 12,
+      "rpe": null,
+      "sym": null,
+      "spinal": false,
+      "t": 1797447300000
+    }
+  ],
+  "rounds": [],
+  "steps": [],
+  "pauses": [],
+  "rpe": null,
+  "back": null,
+  "notes": "RECONSTRUCTED from JJ's recall at 19:16 - the app lost the live session when closed. Loads are as recalled; reps are the planned reps (not confirmed); effort not recorded. Plate lifts are both horns combined: chest press 20/side = 40, row 20/side = 40, shoulder press 10/side then 15/side x2 = 20, 30, 30. Face pull 20 on the RAW cable. Side-lying external rotation not done (second session running). ",
+  "finished": true,
+  "synced": true,
+  "reconstructed": true
+}
