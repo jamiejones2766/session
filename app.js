@@ -28,7 +28,12 @@ let plan = expandRoutines(load("jj-plan", null));
 mergeMovements(plan);
 let planMeta = load("jj-plan-meta", { at: null, ok: null, why: "" });
 let cfg = load("jj-sync-cfg", { owner: "jamiejones2766", repo: "session", token: "" });
-let session = { date: new Date().toISOString().slice(0, 10), sets: [], rounds: [], steps: [], pauses: [], rpe: null, back: null, notes: "" };
+/* In-progress session is persisted on every render so closing the app (or the OS killing it) never loses logged sets. */
+let session = (() => {
+  const s = load("jj-session-live", null);
+  const has = s && ((s.sets || []).length || (s.rounds || []).length || (s.steps || []).length);
+  return has ? s : { date: new Date().toISOString().slice(0, 10), sets: [], rounds: [], steps: [], pauses: [], rpe: null, back: null, notes: "" };
+})();
 let tab = "today";
 let openMove = null;
 let timerMode = null, timer = null;
@@ -755,6 +760,7 @@ function vLog() {
 }
 
 function render() {
+  save("jj-session-live", session);
   const views = { today: vToday, lift: vLift, timers: vTimers, finish: vFinish, log: vLog };
   document.getElementById("app").innerHTML = `
     <header><span class="brand">SESSION</span>
@@ -779,3 +785,6 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
   if (!planMeta.at || Date.now() - planMeta.at > 5 * 60 * 1000) fetchPlan(true);
 });
+
+window.addEventListener("pagehide", () => save("jj-session-live", session));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save("jj-session-live", session); });
