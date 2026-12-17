@@ -1,0 +1,310 @@
+/* SESSION v3 — boot, actions, render. */
+import { S, KEYS, boot, save, load, saveLive, saveHistory, saveLibrary, findMove } from "./store.js";
+import { localISO, round2, fmt } from "./util.js";
+import { newSession, isStale, ensureToday, addSet, editSet, deleteSet, removeSetByT, findStep, toggleStep, buildReport, sessionPath, sessionMinutes } from "./session.js";
+import { fetchPlan, pushSession, syncUnsent, pullRemoteSessions } from "./sync.js";
+import * as T from "./timers.js";
+import { toast, buzz, clearToast } from "./fx.js";
+import { specFor, findBlock, current } from "./specs.js";
+import { vToday, vLift, vTimers, vFinish, vLog, restBar, keypad } from "./views.js";
+
+const u = () => S.ui;
+const num = (v) => (v === undefined || v === "" ? undefined : +v);
+const STORE = { kg: "editKg", reps: "editReps", m: "editM", secs: "editSecs" };
+
+function dayBlock(d) {
+  // Resolve by stable id first, index as fallback (index may have shifted after a plan refresh).
+  const f = d.bid ? findBlock(u().selectedDate, d.bid) : null;
+  if (f) return f;
+  const i = +d.i;
+  const b = S.plan?.days?.[u().selectedDate]?.blocks?.[i];
+  return b ? { block: b, index: i } : null;
+}
+
+function publishFuel(done) {
+  try {
+    const planned = S.plan?.days?.[done.date];
+    localStorage.setItem(KEYS.fuel, JSON.stringify({ date: done.date, title: planned?.title || "Session", rpe: done.rpe || null, mins: sessionMinutes(done), back: done.back || null, at: Date.now() }));
+  } catch (e) { /* the bridge is a nicety; never block a save on it */ }
+}
+
+const A = {
+  noop() {},
+  tab(d) { u().tab = d.t; u().showSettings = false; u().liftDetail = null; window.scrollTo(0, 0); },
+  settings() { u().showSettings = !u().showSettings; },
+  refreshPlan() { fetchPlan().then((r) => { toast(r.ok ? "Plan updated" : S.planMeta.at ? `Plan not refreshed (${r.why}) — showing last pull` : `No plan found (${r.why})`); render(); }); },
+  togglePlan() { u().planOpen = !u().planOpen; },
+  pickDay(d) { u().selectedDate = d.d; },
+  toggleGrp(d) { const k = u().selectedDate + ":" + d.g; u().grpOpen[k] = !u().grpOpen[k]; },
+  noteToggle(d) { const k = u().selectedDate + d.bid; u().noteOpen[k] = !u().noteOpen[k]; },
+  jump(d) { u().openMove = d.id; u().scrollTo = "card-" + (d.bid || d.id); },
+
+  /* logger */
+  open(d) { u().openMove = u().openMove === d.id ? null : d.id; u().editing = null; },
+  bump(d) {
+    const spec = specFor(d.id, d.bid);
+    if (!spec) return;
+    const cur = current(spec);
+    const store = u()[STORE[d.f]];
+    store[d.id] = Math.max(0, round2((cur[d.f] ?? 0) + +d.d));
+  },
+  keypad(d) {
+    if (d.edit) { u().keypad = { f: d.f, edit: true, buf: "", label: { kg: "kg", reps: "reps", m: "metres", secs: "time (m:ss)" }[d.f] }; return; }
+    u().keypad = { f: d.f, id: d.id, bid: d.bid, buf: "", label: { kg: "kg", reps: "reps", m: "metres", secs: "time (m:ss)" }[d.f] };
+  },
+  kp(d) {
+    const k = u().keypad;
+    if (d.k === "⌫") k.buf = k.buf.slice(0, -1);
+    else if (d.k === "." && k.buf.includes(".")) return;
+    else if (k.buf.length < 6) k.buf += d.k;
+  },
+  kpCancel() { u().keypad = null; },
+  kpOk() {
+    const k = u().keypad;
+    u().keypad = null;
+    if (!k.buf) return;
+    let v;
+    if (k.f === "secs") { const s = k.buf.padStart(3, "0"); v = +s.slice(0, -2) * 60 + +s.slice(-2); }
+    else v = parseFloat(k.buf);
+    if (!isFinite(v) || v < 0) return;
+    v = k.f === "kg" ? round2(v) : Math.round(v);
+    if (k.edit) { if (u().editing) u().editing[k.f] = v; }
+    else u()[STORE[k.f]][k.id] = v;
+  },
+  rpe(d) { u().editRpe[d.id] = +d.n; u().rpeConfirmed[d.id] = true; },
+  sym(d) { u().editSym[d.id] = +d.n; },
+  useKg(d) { u().editKg[d.id] = +d.kg; toast(`Set to ${d.kg} kg`); },
+  logSet(d) {
+    const spec = specFor(d.id, d.bid);
+    if (!spec) return;
+    const cur = current(spec);
+    if (spec.spinal && (cur.rpe == null || !cur.confirmed || cur.sym == null)) { toast("Spinal lift: effort and symptom both needed"); return; }
+    ensureToday(S.session);
+    const entry = { id: spec.id, name: spec.name, kg: cur.kg, reps: cur.reps ?? 1, rpe: cur.rpe, sym: spec.spinal ? cur.sym : null, spinal: spec.spinal };
+    if (cur.rpe != null && !cur.confirmed) entry.rpe_carried = true;
+    if (spec.station) Object.assign(entry, { kind: "station", ...(cur.m != null ? { m: cur.m } : {}), ...(cur.secs != null ? { secs: cur.secs } : {}) });
+    if (spec.bid) entry.block_id = spec.bid;
+    const r = addSet(S.session, entry);
+    if (!r.ok) { toast("Double tap ignored — already logged", S.undo != null ? { label: "UNDO", act: "undoSet" } : null); return; }
+    if (spec.lib && cur.kg !== spec.lib.kg) { spec.lib.kg = cur.kg; saveLibrary(); }
+    // Symptom is a fresh answer every set. Effort stays only as a dashed, unconfirmed suggestion.
+    delete u().editSym[spec.id];
+    u().rpeConfirmed[spec.id] = false;
+    S.undo = r.set.t;
+    buzz(25);
+    toast(`${spec.name.replace(/\s*\(.*\)$/, "")} — ${cur.kg} kg${cur.reps != null ? ` × ${cur.reps}` : ""} logged`, { label: "UNDO", act: "undoSet" });
+    T.startRestBar(+d.rest || 90, spec.name);
+  },
+  undoSet() {
+    if (S.undo == null) return;
+    const s = removeSetByT(S.session, S.undo);
+    S.undo = null;
+    clearToast();
+    if (s) { toast("Set removed"); T.skipRest(); }
+  },
+  liftDetail(d) { u().liftDetail = d.id; u().tab = "lift"; u().chartTip.lift = undefined; window.scrollTo(0, 0); },
+  liftBack() { u().liftDetail = null; },
+  metric(d) { u().metric = d.m; u().chartTip.lift = undefined; },
+  chartTip(d) { u().chartTip[d.chart] = +d.i; },
+
+  /* edit / delete a logged set */
+  editSet(d) {
+    const s = S.session.sets.find((x) => x.t === +d.t);
+    if (!s) return;
+    u().editing = { t: s.t, kg: s.kg, reps: s.reps, rpe: s.rpe, sym: s.sym, spinal: s.spinal, m: s.m ?? null, secs: s.secs ?? null };
+    u().openMove = s.id;
+  },
+  editBump(d) {
+    const e = u().editing;
+    if (!e) return;
+    e[d.f] = Math.max(0, round2((e[d.f] ?? 0) + +d.d));
+  },
+  editRpe(d) { u().editing.rpe = +d.n; },
+  editSym(d) { u().editing.sym = +d.n; },
+  editSave() {
+    const e = u().editing;
+    const i = S.session.sets.findIndex((x) => x.t === e.t);
+    if (e.spinal && (e.rpe == null || e.sym == null)) { toast("Spinal lift: effort and symptom both needed"); return; }
+    const patch = { kg: e.kg, reps: e.reps, rpe: e.rpe, sym: e.sym };
+    if (e.m != null) patch.m = e.m;
+    if (e.secs != null) patch.secs = e.secs;
+    if (S.session.sets[i]?.rpe_carried && e.rpe != null) patch.rpe_carried = false;
+    editSet(S.session, i, patch);
+    u().editing = null;
+    toast("Set updated");
+  },
+  editDelete() {
+    const e = u().editing;
+    const i = S.session.sets.findIndex((x) => x.t === e.t);
+    if (i < 0 || !confirm("Delete this set?")) return;
+    deleteSet(S.session, i);
+    u().editing = null;
+    toast("Set deleted");
+  },
+  editCancel() { u().editing = null; },
+
+  /* steps & timers */
+  tickStep(d) {
+    const f = dayBlock(d);
+    if (!f) return;
+    ensureToday(S.session);
+    toggleStep(S.session, u().selectedDate, f.block, f.index);
+    buzz(10);
+  },
+  stepRpe(d) { const f = dayBlock(d); const st = f && findStep(S.session, u().selectedDate, f.block.bid, f.index); if (st) st.rpe = +d.n; },
+  stepSym(d) { const f = dayBlock(d); const st = f && findStep(S.session, u().selectedDate, f.block.bid, f.index); if (st) st.sym = +d.n; },
+  chain(d) {
+    const blocks = S.plan?.days?.[u().selectedDate]?.blocks || [];
+    const chain = [];
+    for (let i = +d.i; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b && b.type === "step" && b.secs) chain.push({ block: b, index: i }); else break;
+    }
+    ensureToday(S.session);
+    T.startStepChain(u().selectedDate, chain);
+  },
+  startIntervalBlock(d) { const f = dayBlock(d); if (f) T.startInterval(+f.block.work, +f.block.rest, +f.block.rounds); },
+  startAmrapBlock(d) { const f = dayBlock(d); if (f) T.startAmrap(+f.block.mins); },
+  timers(d) { u().timerMode = d.m; S.timer = null; u().tab = "timers"; },
+  setupField(d) { const f = d.f; u().setupVals[f] = Math.max(f === "rounds" || f === "amrap" ? 1 : 5, (u().setupVals[f] || 0) + +d.d); },
+  startIntervalSetup() { const v = u().setupVals; T.startInterval(v.work, v.rest, v.rounds); },
+  startAmrapSetup() { T.startAmrap(u().setupVals.amrap); },
+  startRest(d) { T.startRest(+d.s); },
+  pauseTimer() { T.pauseTimer(); },
+  amrapRound() { T.amrapRound(); },
+  exitTimer() { T.exitTimer(); },
+  restAdd() { T.addRest(30); },
+  restSkip() { T.skipRest(); },
+
+  /* finish */
+  finRpe(d) { S.session.rpe = +d.n; },
+  finBack(d) { S.session.back = d.b; },
+  saveSession() {
+    const s = S.session;
+    if (!s.rpe || !s.back) return;
+    const now = new Date();
+    const done = { ...s, finished: now.toISOString(), synced: false, file: sessionPath(now) };
+    // Save locally first, push after: a killed app can never lose or double-save it.
+    S.history = [done, ...S.history].slice(0, 100);
+    saveHistory();
+    publishFuel(done);
+    u().finishReport = buildReport(done);
+    S.session = newSession(localISO());
+    saveLive();
+    Object.assign(u(), { editKg: {}, editReps: {}, editRpe: {}, rpeConfirmed: {}, editSym: {}, editM: {}, editSecs: {}, editing: null, stale: false });
+    T.skipRest();
+    pushSession(done).then((res) => {
+      const h = S.history.find((x) => x.file === done.file);
+      if (h && res.ok) { h.synced = true; saveHistory(); }
+      toast(res.ok ? "Saved + synced to GitHub ✓" : S.cfg.token ? "Saved on phone — sync failed, retry from LOG" : "Saved on phone (no token set)");
+      render();
+    });
+  },
+  async copyReport() {
+    try { await navigator.clipboard.writeText(u().finishReport); toast("Copied"); }
+    catch { toast("Long-press the text to copy"); }
+  },
+  closeReport() { u().finishReport = null; u().tab = "log"; },
+
+  /* unfinished session from an earlier day */
+  staleContinue() { u().stale = false; },
+  staleSave() { u().stale = false; u().tab = "finish"; },
+  staleDiscard() {
+    if (!confirm(`Discard the unfinished session from ${S.session.date}? A copy is kept in the backup export.`)) return;
+    const kept = load(KEYS.discarded, []);
+    save(KEYS.discarded, [{ ...S.session, discarded: new Date().toISOString() }, ...kept].slice(0, 10));
+    S.session = newSession(localISO());
+    u().stale = false;
+  },
+
+  /* log & sync */
+  syncNow() { u().syncMsg = "Syncing…"; render(); syncUnsent().then(render); },
+  pullRepo() {
+    toast("Pulling history…");
+    pullRemoteSessions().then((r) => { toast(r.ok ? `History: ${r.added} new, ${r.total} in repo` : `History pull failed (${r.why})`); render(); });
+  },
+  logToggle(d) { u().logOpen[d.k] = !u().logOpen[d.k]; },
+  logMore() { u().logLimit = (u().logLimit || 40) + 40; },
+  wipe() { if (confirm("Clear session history on this phone? Synced sessions stay in the repo.")) { S.history = []; saveHistory(); } },
+  exportAll() {
+    const blob = new Blob([JSON.stringify({ blockState: S.blockState, history: S.history, live: S.session, discarded: load(KEYS.discarded, []) }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `session-backup-${localISO()}.json`;
+    a.click();
+  },
+};
+
+const INPUT = {
+  cfgField(el) { S.cfg[el.dataset.f] = el.value.trim(); save(KEYS.cfg, S.cfg); },
+  finNotes(el) { S.session.notes = el.value; saveLive(); },
+};
+
+/* ── render ── */
+const NAV = [["today", "TODAY"], ["lift", "LIFTS"], ["timers", "TIMERS"], ["finish", "FINISH"], ["log", "LOG"]];
+export function render() {
+  saveLive();
+  const chips = document.querySelector(".daychips");
+  const chipX = chips ? chips.scrollLeft : 0;
+  const views = { today: vToday, lift: vLift, timers: vTimers, finish: vFinish, log: vLog };
+  const offline = !navigator.onLine;
+  document.getElementById("app").innerHTML = `
+    <header><span class="brand">SESSION</span>
+      <span class="hdr">${offline ? `<span class="pill offline">OFFLINE</span>` : ""}
+        <button class="gear" data-act="tab" data-t="today" data-then="settings" aria-label="settings">⚙</button>
+        <span class="date">${new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span></span></header>
+    <main>${views[u().tab]()}</main>
+    ${restBar()}
+    <nav>${NAV.map(([id, l]) => `<button class="nav ${u().tab === id ? "on" : ""}" data-act="tab" data-t="${id}">${l}${id === "finish" && S.session.sets.length ? `<i class="navdot">${S.session.sets.length}</i>` : ""}</button>`).join("")}</nav>
+    ${keypad()}`;
+  const c2 = document.querySelector(".daychips");
+  if (c2) {
+    c2.scrollLeft = chipX;
+    if (!chipX) { const on = c2.querySelector(".chip.on"); if (on) c2.scrollLeft = on.offsetLeft - 8; }
+  }
+  if (u().scrollTo) {
+    const el = document.getElementById(u().scrollTo);
+    u().scrollTo = null;
+    if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+}
+
+/* ── events: one delegated listener ── */
+document.addEventListener("click", (ev) => {
+  const el = ev.target.closest("[data-act]");
+  if (!el) return;
+  const fn = A[el.dataset.act];
+  if (!fn) return;
+  ev.preventDefault();
+  if (el.dataset.act === "noop") { ev.stopPropagation(); return; }
+  const out = fn(el.dataset, el);
+  if (el.dataset.then && A[el.dataset.then]) A[el.dataset.then](el.dataset, el);
+  if (!(out instanceof Promise)) render();
+});
+document.addEventListener("input", (ev) => {
+  const el = ev.target.closest("[data-input]");
+  if (el && INPUT[el.dataset.input]) INPUT[el.dataset.input](el);
+});
+window.addEventListener("online", render);
+window.addEventListener("offline", render);
+
+/* ── boot ── */
+S.render = render;
+boot(localISO());
+u().stale = isStale(S.session);
+render();
+fetchPlan().then((r) => { if (!r.ok) toast(S.planMeta.at ? `Plan not refreshed (${r.why}) — showing last pull` : `No plan found (${r.why})`); render(); });
+if (navigator.onLine && (!S.remote.at || Date.now() - S.remote.at > 12 * 3600 * 1000)) pullRemoteSessions().then(render);
+
+/* A resumed PWA never re-runs boot: re-pull the plan on resume (5 min throttle),
+   roll the selected day over at midnight, and re-check for a stale session. */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { saveLive(); return; }
+  const today = localISO();
+  if (u().selectedDate < today && !u().stale) u().selectedDate = today;
+  if (isStale(S.session)) u().stale = true;
+  if (S.timer) import("./fx.js").then((f) => f.lockScreen());
+  if (!S.planMeta.at || Date.now() - S.planMeta.at > 5 * 60 * 1000) fetchPlan().then(render);
+  else render();
+});
+window.addEventListener("pagehide", saveLive);
