@@ -1,4 +1,4 @@
-const CACHE = "session-beta-v1";
+const CACHE = "session-beta-v2";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./manifest.json", "./icon-192.png", "./icon-512.png",
   "./js/main.js", "./js/store.js", "./js/util.js", "./js/plan.js", "./js/session.js", "./js/history.js",

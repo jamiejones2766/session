@@ -241,21 +241,41 @@ const INPUT = {
 };
 
 /* ── render ── */
-const NAV = [["today", "TODAY"], ["lift", "LIFTS"], ["timers", "TIMERS"], ["finish", "FINISH"], ["log", "LOG"]];
+/* Stroke icons, 24px grid, drawn in currentColor. */
+const ICON = {
+  today: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
+  lift: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+  timers: '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3h4M18.5 6.5l1.5-1.5"/>',
+  finish: '<path d="M5.5 21V4M5.5 4.5h11l-2 3.5 2 3.5h-11"/>',
+  log: '<path d="M4 19.5h16M7 16V11M12 16V6M17 16v-3.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const NAV = [["today", "Today"], ["lift", "Lifts"], ["timers", "Timers"], ["finish", "Finish"], ["log", "Log"]];
+
+/** Live-session pill: what's logged so far and how long since the first entry. */
+function livePill() {
+  const s = S.session;
+  const ts = [...s.sets, ...s.steps].map((x) => x.t).filter((t) => t > 0);
+  if (!ts.length) return "";
+  const mins = Math.max(0, Math.round((Date.now() - Math.min(...ts)) / 60000));
+  return `<button class="livepill" data-act="tab" data-t="finish"><span class="livedot"></span>${s.sets.length} sets${mins < 240 ? ` · ${mins}m` : ""}</button>`;
+}
+
 export function render() {
   saveLive();
   const chips = document.querySelector(".daychips");
   const chipX = chips ? chips.scrollLeft : 0;
   const views = { today: vToday, lift: vLift, timers: vTimers, finish: vFinish, log: vLog };
   const offline = !navigator.onLine;
+  const fullTimer = u().tab === "timers" && S.timer;
   document.getElementById("app").innerHTML = `
-    <header><span class="brand">SESSION</span>
-      <span class="hdr">${offline ? `<span class="pill offline">OFFLINE</span>` : ""}
-        <button class="gear" data-act="tab" data-t="today" data-then="settings" aria-label="settings">⚙</button>
-        <span class="date">${new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span></span></header>
+    <header class="${fullTimer ? "ontimer" : ""}"><span class="brand"><span class="mark"></span>Session</span>
+      <span class="hdr">${offline ? `<span class="pill offline">Offline</span>` : ""}${livePill()}
+        <button class="gear" data-act="tab" data-t="today" data-then="settings" aria-label="settings">${icon("gear")}</button></span></header>
     <main>${views[u().tab]()}</main>
     ${restBar()}
-    <nav>${NAV.map(([id, l]) => `<button class="nav ${u().tab === id ? "on" : ""}" data-act="tab" data-t="${id}">${l}${id === "finish" && S.session.sets.length ? `<i class="navdot">${S.session.sets.length}</i>` : ""}</button>`).join("")}</nav>
+    <nav>${NAV.map(([id, l]) => `<button class="nav ${u().tab === id ? "on" : ""}" data-act="tab" data-t="${id}">${icon(id)}<span>${l}</span>${id === "finish" && S.session.sets.length ? `<i class="navdot">${S.session.sets.length}</i>` : ""}</button>`).join("")}</nav>
     ${keypad()}`;
   const c2 = document.querySelector(".daychips");
   if (c2) {

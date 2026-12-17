@@ -42,7 +42,7 @@ export function startStepChain(date, chain) {
 }
 export function startRest(s) {
   S.ui.tab = "timers"; S.ui.timerMode = "rest";
-  S.timer = { kind: "rest", phase: "run", endAt: Date.now() + s * 1000, left: s };
+  S.timer = { kind: "rest", phase: "run", endAt: Date.now() + s * 1000, left: s, total: s };
   lockScreen(); ensureTick(); render();
 }
 
@@ -142,11 +142,26 @@ function onTick() {
   if (changed) { maybeStopTick(); render(); } else updateClocks();
 }
 
+/** Length in seconds of the timer's current phase, for the progress ring. */
+export function phaseLen(t) {
+  if (!t) return 1;
+  if (t.phase === "countdown") return COUNTDOWN_S;
+  if (t.phase === "transition") return TRANSITION_S;
+  if (t.kind === "interval") return t.phase === "rest" ? t.restS : t.workS;
+  if (t.kind === "amrap") return t.mins * 60;
+  if (t.kind === "stepchain") return +t.chain[t.pos]?.block.secs || 1;
+  return t.total || 1;
+}
+export const RING_C = 2 * Math.PI * 108; // circumference of the ring (r = 108)
+export const ringOffset = (t) => (t.phase === "done" ? 0 : RING_C * (1 - Math.max(0, Math.min(1, t.left / phaseLen(t)))));
+
 /** Rewrite only the clock text nodes. */
 export function updateClocks() {
   const t = S.timer;
   const c = document.getElementById("clock");
   if (c && t) c.textContent = t.phase === "done" ? "✓" : fmt(Math.ceil(t.left));
+  const ring = document.getElementById("ring");
+  if (ring && t) ring.setAttribute("stroke-dashoffset", ringOffset(t).toFixed(1));
   const rb = S.restBar;
   const rc = document.getElementById("restclock");
   if (rc && rb) rc.textContent = fmt(Math.ceil(rb.left));

@@ -8,6 +8,7 @@ import { findStep, hasContent } from "./session.js";
 import { liftHistory, topSet, bestE1rm, suggestNext, describeSets, symptomTrend } from "./history.js";
 import { planAge } from "./sync.js";
 import { lineChart } from "./charts.js";
+import { ringOffset, RING_C } from "./timers.js";
 import { moveSpec, stationSpec, current, allSessions } from "./specs.js";
 
 const VERSION = "v3.0-beta";
@@ -60,13 +61,19 @@ export function loggerCard(spec, { showLast = false } = {}) {
   const symAlert = (cur.sym != null && cur.sym >= 3) || sets.some((s) => s.sym >= 3);
   const lastLine = last ? `last ${last.date.slice(5)} · ${describeSets(last.sets)}` : "not yet logged";
 
-  const head = `<button class="row ${symAlert ? "alert" : ""} ${done >= rx.sets ? "complete" : ""}" data-act="open" data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}" id="card-${esc(spec.bid || spec.id)}">
-    <span class="rowmain"><span class="mname">${esc(spec.name)} ${spec.spinal ? spinePill : ""}${spec.station ? `<span class="pill station">STATION</span>` : ""}</span>
-    <span class="msub">${target}</span>
-    ${showLast || (!open && last) ? `<span class="msub dim">${esc(lastLine)}</span>` : ""}</span>
-    <span class="pips">${pips}</span>
+  const state = symAlert ? "alert" : done >= rx.sets ? "complete" : done ? "partial" : "";
+  const pct = Math.min(100, Math.round((done / Math.max(1, rx.sets)) * 100));
+  const head = `<button class="row" data-act="open" data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}">
+    <span class="rowmain">
+      <span class="tags">${spec.spinal ? spinePill : ""}${spec.station ? `<span class="pill station">STATION</span>` : ""}</span>
+      <span class="mname">${esc(spec.name)}</span>
+      <span class="msub">${target}</span>
+      ${showLast || (!open && last) ? `<span class="msub dim">${esc(lastLine)}</span>` : ""}</span>
+    <span class="count"><b>${done}</b><i>/${rx.sets}</i><span class="pips">${pips}</span></span>
+    <span class="rowbar" style="width:${pct}%"></span>
   </button>`;
-  if (!open) return head;
+  const wrap = (inner) => `<div class="card ${state} ${open ? "open" : ""}" id="card-${esc(spec.bid || spec.id)}">${inner}</div>`;
+  if (!open) return wrap(head);
 
   const editingHere = S.ui.editing && sets.some((s) => s.t === S.ui.editing.t);
   const sugg = !spec.station && last ? suggestNext(last.sets, spec.lib) : null;
@@ -79,7 +86,7 @@ export function loggerCard(spec, { showLast = false } = {}) {
   const logLabel = `LOG SET ${done + 1} — ${cur.kg} kg${cur.reps != null ? ` × ${cur.reps}` : ""}${cur.m != null ? ` · ${cur.m} m` : ""}${cur.secs != null ? ` · ${fmt(cur.secs)}` : ""}`;
   const idAttrs = `data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}"`;
 
-  return `${head}<div class="logger">
+  return wrap(`${head}<div class="logger">
     ${last ? `<div class="lasttime"><span>Last time (${prettyDate(last.date)}): ${esc(describeSets(last.sets))}</span>
       ${sugg ? `<button class="usebtn" data-act="useKg" ${idAttrs} data-kg="${sugg.kg}">${sugg.kg === topSet(last.sets).kg ? "repeat" : "go"} ${sugg.kg} kg</button>` : ""}
       ${sugg ? `<span class="dim small2">${esc(sugg.why)}</span>` : ""}</div>` : ""}
@@ -94,7 +101,7 @@ export function loggerCard(spec, { showLast = false } = {}) {
     ${symAlert ? `<div class="banner">Symptom 3+ — stop this lift. Log it, then move on.</div>` : ""}
     <button class="big" ${need ? "disabled" : ""} data-act="logSet" ${idAttrs} data-rest="${rx.rest || ""}">${logLabel}</button>`}
     <button class="link" data-act="liftDetail" data-id="${esc(spec.id)}">history &amp; progress ›</button>
-  </div>`;
+  </div>`);
 }
 
 /* ── TODAY blocks ── */
@@ -103,8 +110,9 @@ function renderBlock(b, i, date) {
   if (b.type === "note") {
     const firstNote = S.plan.days[date].blocks.find((x) => x && x.type === "note") === b;
     const open = firstNote || S.ui.noteOpen[date + b.bid];
-    return open ? `<div class="noteblock">${esc(b.text)}${firstNote ? "" : ` <button class="link" data-act="noteToggle" data-bid="${esc(b.bid)}">less</button>`}</div>`
-      : `<button class="noteblock collapsed" data-act="noteToggle" data-bid="${esc(b.bid)}"><span>${esc(b.text)}</span></button>`;
+    const lbl = `<span class="notelbl">${firstNote ? "Coach" : "Note"}</span>`;
+    return open ? `<div class="noteblock">${lbl}${esc(b.text)}${firstNote ? "" : ` <button class="link" data-act="noteToggle" data-bid="${esc(b.bid)}">less</button>`}</div>`
+      : `<button class="noteblock collapsed" data-act="noteToggle" data-bid="${esc(b.bid)}">${lbl}<span>${esc(b.text)}</span></button>`;
   }
   if (b.type === "step") {
     const st = findStep(S.session, date, b.bid, i);
@@ -213,17 +221,47 @@ export function vToday() {
         ${S.planMeta.ok === false ? `<span class="warn">⚠ not refreshed${planAge() ? ` · last pull ${planAge()}` : ""}</span>` : `<span class="dim">pulled ${planAge() || "—"}</span>`}</div>
     </div>` : `<p class="hint">No plan loaded. <button class="link" data-act="refreshPlan">Pull plan from repo</button></p>`;
   const dates = chipDates(plan, t);
-  const chips = dates.length ? `<div class="daychips">${dates.map((d) => `<button class="chip ${d === date ? "on" : ""} ${d === t ? "istoday" : ""}" data-act="pickDay" data-d="${d}">${prettyDate(d, { weekday: "short", day: "numeric" })}</button>`).join("")}</div>` : "";
+  const loggedDates = new Set(allSessions().map((h) => h.date));
+  const chips = dates.length ? `<div class="daychips">${dates.map((d) => {
+    const pd = parseISO(d);
+    return `<button class="chip ${d === date ? "on" : ""} ${d === t ? "istoday" : ""} ${d < t ? "past" : ""}" data-act="pickDay" data-d="${d}">
+      <span class="cwd">${pd.toLocaleDateString("en-GB", { weekday: "short" })}</span><span class="cnum">${pd.getDate()}</span>
+      <span class="cdot ${loggedDates.has(d) ? "on" : ""}"></span></button>`;
+  }).join("")}</div>` : "";
   const day = plan?.days?.[date];
-  const viewing = date === t ? "" : `<div class="msub viewing">Viewing ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}${date > t ? " (upcoming)" : ""}</div>`;
+  const kicker = date === t ? `Today · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}` : `${date > t ? "Upcoming" : "Past"} · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}`;
   const stale = S.ui.stale ? staleCard() : "";
-  if (!day) return `<div class="page">${stale}${head}${chips}<div class="hist center"><div class="mname">Nothing scheduled</div>
-    <div class="msub">Rest day, or no plan for this date. LIFTS has the full library.</div></div></div>`;
-  return `<div class="page">${stale}${head}${chips}${viewing}
-    <div class="daytitle">${esc(day.title)}</div>
-    ${day.rpe ? `<div class="msub" style="margin-bottom:10px">Target RPE ${esc(day.rpe)}</div>` : ""}
+  if (!day) return `<div class="page">${stale}${chips}<div class="hero"><div class="kicker">${kicker}</div><div class="daytitle">Rest day</div>
+    <div class="msub">Nothing scheduled. LIFTS has the full library.</div></div>${head}</div>`;
+  const blocks = day.blocks || [];
+  const work = blocks.filter((b) => b && (b.type === "movement" || b.type === "station"));
+  const steps = blocks.filter((b) => b && b.type === "step");
+  let planned = 0, doneSets = 0;
+  for (const b of work) {
+    const spec = b.type === "station" ? stationSpec(b) : (() => { const m = S.blockState.movements.find((x) => x.id === b.id); return m && moveSpec(m, b); })();
+    if (!spec) continue;
+    planned += spec.rx.sets;
+    doneSets += Math.min(spec.rx.sets, S.session.sets.filter((s) => s.id === spec.id).length);
+  }
+  const stepsDone = steps.filter((b) => findStep(S.session, date, b.bid, blocks.indexOf(b))).length;
+  const totalUnits = planned + steps.length, doneUnits = doneSets + stepsDone;
+  const pct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+  const meta = [
+    day.rpe ? `<span class="meta"><b>RPE ${esc(day.rpe)}</b> target</span>` : "",
+    work.length ? `<span class="meta"><b>${work.length}</b> ${work.length === 1 ? "lift" : "lifts"}</span>` : "",
+    steps.length ? `<span class="meta"><b>${steps.length}</b> ${steps.length === 1 ? "step" : "steps"}</span>` : "",
+  ].join("");
+  return `<div class="page">${stale}${chips}
+    <div class="hero">
+      <div class="kicker">${kicker}</div>
+      ${S.planMeta.ok === false ? `<button class="warnline" data-act="refreshPlan">⚠ Plan not refreshed${planAge() ? ` · last pull ${planAge()}` : ""} · tap to retry</button>` : ""}
+      <div class="daytitle">${esc(day.title)}</div>
+      <div class="metas">${meta}</div>
+      ${totalUnits ? `<div class="progress"><span style="width:${pct}%"></span></div><div class="progresslbl">${doneUnits} of ${totalUnits} done</div>` : ""}
+    </div>
     ${mainStrip(day)}
     ${renderBlocks(day, date)}
+    ${head}
   </div>`;
 }
 
@@ -277,7 +315,7 @@ function vLiftDetail(id) {
     <div class="stats">
       <div><b>${hist.length}</b><span>sessions</span></div>
       <div><b>${hist[0] ? topSet(hist[0].sets).kg : "—"}</b><span>last top kg</span></div>
-      <div><b>${best || "—"}</b><span>best est. 1RM</span></div>
+      <div><b>${best ? Math.round(best) : "—"}</b><span>best est. 1RM</span></div>
     </div>
     <div class="seg">
       <button class="${metric === "kg" ? "on" : ""}" data-act="metric" data-m="kg">Top set kg</button>
@@ -319,18 +357,23 @@ export function vTimers() {
   if (t) {
     const cd = t.phase === "countdown", tr = t.phase === "transition", done = t.phase === "done";
     const restish = tr || t.phase === "rest" || t.kind === "rest";
-    const bg = done ? "#0F2A20" : cd ? "#101826" : restish ? "#2A2410" : t.kind === "amrap" ? "#101826" : "#2A1510";
-    const col = done ? "var(--go)" : cd ? "var(--ink)" : restish ? "var(--rest)" : t.kind === "amrap" ? "var(--ink)" : "var(--work)";
+    const mode = done ? "done" : cd ? "ready" : restish ? "resting" : t.kind === "amrap" ? "amrap" : "working";
     let label;
     if (cd) label = "GET READY";
     else if (t.kind === "interval") label = `${done ? "DONE" : t.phase.toUpperCase()} · ROUND ${Math.min(t.round, t.rounds)}/${t.rounds}`;
     else if (t.kind === "amrap") label = `${done ? "TIME" : "AMRAP"} · ${t.count} ROUNDS`;
     else if (t.kind === "stepchain") label = done ? "SEQUENCE DONE" : tr ? `NEXT: ${(t.chain[t.pos]?.block.label || "").toUpperCase()}` : `${(t.chain[t.pos]?.block.label || "STEP").toUpperCase()} · ${t.pos + 1}/${t.chain.length}`;
     else label = "REST";
-    return `<div class="timerfull" style="background:${bg}">
-      <div class="phase" style="color:${col}">${esc(label)}</div>
-      <div class="clock" id="clock">${done ? "✓" : fmt(Math.ceil(t.left))}</div>
-      ${t.paused ? `<div class="pausedbadge">PAUSED</div>` : ""}
+    return `<div class="timerfull t-${mode} ${t.paused ? "paused" : ""}">
+      <div class="phase">${esc(label)}</div>
+      <div class="ringwrap">
+        <svg viewBox="0 0 240 240" class="ring" aria-hidden="true">
+          <circle cx="120" cy="120" r="108" class="ringtrack"/>
+          <circle cx="120" cy="120" r="108" class="ringfill" id="ring" stroke-dasharray="${RING_C.toFixed(1)}" stroke-dashoffset="${ringOffset(t).toFixed(1)}" transform="rotate(-90 120 120)"/>
+        </svg>
+        <div class="ringcore"><div class="clock" id="clock">${done ? "✓" : fmt(Math.ceil(t.left))}</div>
+        ${t.paused ? `<div class="pausedbadge">PAUSED</div>` : ""}</div>
+      </div>
       ${t.kind === "amrap" && t.phase === "run" && !t.paused ? `<button class="big huge" data-act="amrapRound">ROUND ${t.count + 1} DONE</button>` : ""}
       ${!done && t.kind !== "rest" ? `<button class="pausebtn" data-act="pauseTimer">${t.paused ? "RESUME" : "PAUSE"}</button>` : ""}
       <button class="big ${done ? "" : "quiet"}" data-act="exitTimer">${done ? "FINISH" : "ABANDON"}</button>
@@ -339,8 +382,8 @@ export function vTimers() {
   }
   return `<div class="page">
     <p class="hint">Run intervals live on the Garmin. These are for the gym floor. A rest timer also starts by itself after each logged set.</p>
-    ${[["interval", "INTERVALS", "work / rest × rounds"], ["amrap", "AMRAP", "countdown + round counter"], ["rest", "REST", "60 / 90 / 120 between sets"]].map(([id, name, sub]) => `
-      <button class="row" data-act="timers" data-m="${id}" style="display:block"><span class="mname" style="font-size:22px">${name}</span><span class="msub">${sub}</span></button>`).join("")}
+    ${[["interval", "Intervals", "work / rest × rounds", "working"], ["amrap", "AMRAP", "countdown + round counter", "amrap"], ["rest", "Rest", "60 / 90 / 120 between sets", "resting"]].map(([id, name, sub, mode]) => `
+      <button class="tile t-${mode}" data-act="timers" data-m="${id}"><span class="tilename">${name}</span><span class="msub">${sub}</span><span class="tilego">›</span></button>`).join("")}
   </div>`;
 }
 
