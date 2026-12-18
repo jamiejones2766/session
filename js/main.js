@@ -7,7 +7,8 @@ import * as T from "./timers.js";
 import { toast, buzz, clearToast } from "./fx.js";
 import { planCheck } from "./insights.js";
 import { specFor, findBlock, current } from "./specs.js";
-import { vToday, vLift, vTimers, vFinish, vLog, restBar, keypad } from "./views.js";
+import { vToday, vTimers, vFinish, vLog, restBar, keypad, liftPicker } from "./views.js";
+import { newLiftId } from "./lifts.js";
 
 const u = () => S.ui;
 const num = (v) => (v === undefined || v === "" ? undefined : +v);
@@ -29,9 +30,25 @@ function publishFuel(done) {
   } catch (e) { /* the bridge is a nicety; never block a save on it */ }
 }
 
+/** Put a lift on today's session. A lift already in today's plan just opens its planned card. */
+function addToToday(id) {
+  const today = localISO();
+  u().picker = null;
+  u().selectedDate = today;
+  u().tab = "today";
+  const planned = (S.plan?.days?.[today]?.blocks || []).find((b) => b && b.type === "movement" && b.id === id);
+  if (planned) { u().openMove = id; u().scrollTo = "card-" + (planned.bid || id); toast("Already in today's plan"); return; }
+  ensureToday(S.session);
+  if (S.session.date !== today) { toast("Finish or save the earlier session first"); return; }
+  S.session.unplanned = S.session.unplanned || [];
+  if (!S.session.unplanned.includes(id)) S.session.unplanned.push(id);
+  u().openMove = "u:" + id;
+  u().scrollTo = "card-u-" + id;
+}
+
 const A = {
   noop() {},
-  tab(d) { u().tab = d.t; u().showSettings = false; u().liftDetail = null; window.scrollTo(0, 0); },
+  tab(d) { u().tab = d.t === "lift" ? "log" : d.t; u().showSettings = false; u().liftDetail = null; window.scrollTo(0, 0); },
   settings() { u().showSettings = !u().showSettings; },
   refreshPlan() { fetchPlan().then((r) => { toast(r.ok ? "Plan updated" : S.planMeta.at ? `Plan not refreshed (${r.why}) — showing last pull` : `No plan found (${r.why})`); render(); }); },
   togglePlan() { u().planOpen = !u().planOpen; },
@@ -44,7 +61,7 @@ const A = {
   noteDone() { u().noteEdit = null; },
 
   /* logger */
-  open(d) { u().openMove = u().openMove === d.id ? null : d.id; u().editing = null; },
+  open(d) { const k = d.u ? "u:" + d.id : d.id; u().openMove = u().openMove === k ? null : k; u().editing = null; },
   bump(d) {
     const spec = specFor(d.id, d.bid);
     if (!spec) return;
@@ -54,6 +71,7 @@ const A = {
   },
   keypad(d) {
     if (d.edit) { u().keypad = { f: d.f, edit: true, buf: "", label: { kg: "kg", reps: "reps", m: "metres", secs: "time (m:ss)" }[d.f] }; return; }
+    if (d.lib) { u().keypad = { f: "kg", lib: d.lib, buf: "", label: "working kg" }; return; }
     u().keypad = { f: d.f, id: d.id, bid: d.bid, buf: "", label: { kg: "kg", reps: "reps", m: "metres", secs: "time (m:ss)" }[d.f] };
   },
   kp(d) {
@@ -72,7 +90,8 @@ const A = {
     else v = parseFloat(k.buf);
     if (!isFinite(v) || v < 0) return;
     v = k.f === "kg" ? round2(v) : Math.round(v);
-    if (k.edit) { if (u().editing) u().editing[k.f] = v; }
+    if (k.lib) { const m = findMove(k.lib); if (m) { m.kg = v; saveLibrary(); } }
+    else if (k.edit) { if (u().editing) u().editing[k.f] = v; }
     else u()[STORE[k.f]][k.id] = v;
   },
   rpe(d) { u().editRpe[d.id] = +d.n; u().rpeConfirmed[d.id] = true; },
@@ -88,6 +107,7 @@ const A = {
     if (cur.rpe != null && !cur.confirmed) entry.rpe_carried = true;
     if (spec.station) Object.assign(entry, { kind: "station", ...(cur.m != null ? { m: cur.m } : {}), ...(cur.secs != null ? { secs: cur.secs } : {}) });
     if (spec.bid) entry.block_id = spec.bid;
+    if (d.u) entry.unplanned = true; // added with "+ Add lift": an extra, never a planned set
     const r = addSet(S.session, entry);
     if (!r.ok) { toast("Double tap ignored — already logged", S.undo != null ? { label: "UNDO", act: "undoSet" } : null); return; }
     if (spec.lib && cur.kg !== spec.lib.kg) { spec.lib.kg = cur.kg; saveLibrary(); }
@@ -106,7 +126,33 @@ const A = {
     clearToast();
     if (s) { toast("Set removed"); T.skipRest(); }
   },
-  liftDetail(d) { u().liftDetail = d.id; u().tab = "lift"; u().chartTip.lift = undefined; window.scrollTo(0, 0); },
+  liftDetail(d) { u().liftDetail = d.id; u().tab = "log"; u().logView = "lift"; u().chartTip.lift = undefined; u().noteEdit = null; window.scrollTo(0, 0); },
+  /* "+ Add lift" on TODAY */
+  pickerOpen() { u().picker = { q: "", showAll: false, creating: false, newName: "", newStep: 2.5, newSpinal: false }; },
+  pickerClose() { u().picker = null; },
+  pickAll() { u().picker.showAll = true; },
+  pickNew() { Object.assign(u().picker, { creating: true, newName: u().picker.q || "" }); },
+  pickBack() { u().picker.creating = false; },
+  pickStep(d) { u().picker.newStep = +d.v; },
+  pickSpinal(d) { u().picker.newSpinal = d.v === "1"; },
+  pickLift(d) { addToToday(d.id); },
+  createLift() {
+    const p = u().picker;
+    const name = (p.newName || "").trim();
+    if (!name) { toast("Give the lift a name"); return; }
+    const id = newLiftId(name, S.blockState.movements.map((m) => m.id));
+    S.blockState.movements.push({ id, name, kg: 0, reps: 8, sets: 3, spinal: p.newSpinal, step: p.newStep, added: localISO() });
+    saveLibrary();
+    addToToday(id);
+  },
+  removeAdded(d) {
+    const s = S.session;
+    if (s.sets.some((x) => x.id === d.id && x.unplanned)) return; // logged sets keep it on the session
+    s.unplanned = (s.unplanned || []).filter((x) => x !== d.id);
+    if (u().openMove === "u:" + d.id) u().openMove = null;
+  },
+  logView(d) { u().logView = d.v; u().liftDetail = null; },
+  libBump(d) { const m = findMove(d.id); if (!m) return; m.kg = Math.max(0, round2(m.kg + +d.d)); saveLibrary(); },
   liftBack() { u().liftDetail = null; },
   metric(d) { u().metric = d.m; u().chartTip.lift = undefined; },
   chartTip(d) { u().chartTip[d.chart] = +d.i; },
@@ -116,7 +162,7 @@ const A = {
     const s = S.session.sets.find((x) => x.t === +d.t);
     if (!s) return;
     u().editing = { t: s.t, kg: s.kg, reps: s.reps, rpe: s.rpe, sym: s.sym, spinal: s.spinal, m: s.m ?? null, secs: s.secs ?? null };
-    u().openMove = s.id;
+    u().openMove = s.unplanned ? "u:" + s.id : s.id;
   },
   editBump(d) {
     const e = u().editing;
@@ -244,6 +290,21 @@ const A = {
 const INPUT = {
   cfgField(el) { S.cfg[el.dataset.f] = el.value.trim(); save(KEYS.cfg, S.cfg); },
   finNotes(el) { S.session.notes = el.value; saveLive(); },
+  pickNewName(el) { if (u().picker) u().picker.newName = el.value; },
+  /** Filter the picker in place (no re-render, so the keyboard stays up). A search covers every lift. */
+  pickSearch(el) {
+    const q = el.value.trim().toLowerCase();
+    if (u().picker) u().picker.q = q;
+    const sheet = el.closest(".picker");
+    let any = false;
+    sheet.querySelectorAll(".pkrow").forEach((r) => { const hit = !q || r.dataset.q.includes(q); r.classList.toggle("hide", !hit); if (hit) any = true; });
+    sheet.querySelectorAll(".pkgroup").forEach((g) => g.classList.toggle("hide", !!q && !g.querySelector(".pkrow:not(.hide)")));
+    const rest = sheet.querySelector(".pkrest"), more = sheet.querySelector(".pkmore");
+    const showRest = !!q || u().picker?.showAll;
+    if (rest) rest.classList.toggle("hide", !showRest);
+    if (more) more.classList.toggle("hide", showRest);
+    sheet.querySelector(".pknone").classList.toggle("hide", !q || any);
+  },
   liftNote(el) {
     const id = el.dataset.id, v = el.value.trim();
     if (v) S.blockState.notes[id] = el.value; else delete S.blockState.notes[id];
@@ -262,7 +323,7 @@ const ICON = {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
-const NAV = [["today", "Today"], ["lift", "Lifts"], ["timers", "Timers"], ["finish", "Finish"], ["log", "Log"]];
+const NAV = [["today", "Today"], ["timers", "Timers"], ["finish", "Finish"], ["log", "Log"]];
 
 /** Live-session pill: what's logged so far and how long since the first entry. */
 function livePill() {
@@ -270,14 +331,14 @@ function livePill() {
   const ts = [...s.sets, ...s.steps].map((x) => x.t).filter((t) => t > 0);
   if (!ts.length) return "";
   const mins = Math.max(0, Math.round((Date.now() - Math.min(...ts)) / 60000));
-  return `<button class="livepill" data-act="tab" data-t="finish"><span class="livedot"></span>${s.sets.length} sets${mins < 240 ? ` · ${mins}m` : ""}</button>`;
+  return `<button class="livepill" data-act="tab" data-t="finish"><span class="livedot"></span>${s.sets.length} set${s.sets.length === 1 ? "" : "s"}${mins < 240 ? ` · ${mins}m` : ""}</button>`;
 }
 
 export function render() {
   saveLive();
   const chips = document.querySelector(".daychips");
   const chipX = chips ? chips.scrollLeft : 0;
-  const views = { today: vToday, lift: vLift, timers: vTimers, finish: vFinish, log: vLog };
+  const views = { today: vToday, timers: vTimers, finish: vFinish, log: vLog };
   const offline = !navigator.onLine;
   const fullTimer = u().tab === "timers" && S.timer;
   document.getElementById("app").innerHTML = `
@@ -287,7 +348,7 @@ export function render() {
     <main>${views[u().tab]()}</main>
     ${restBar()}
     <nav>${NAV.map(([id, l]) => `<button class="nav ${u().tab === id ? "on" : ""}" data-act="tab" data-t="${id}">${icon(id)}<span>${l}</span>${id === "finish" && S.session.sets.length ? `<i class="navdot">${S.session.sets.length}</i>` : ""}</button>`).join("")}</nav>
-    ${keypad()}`;
+    ${liftPicker()}${keypad()}`;
   const c2 = document.querySelector(".daychips");
   if (c2) {
     c2.scrollLeft = chipX;

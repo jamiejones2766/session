@@ -46,6 +46,22 @@ want to rename a step mid-day and keep its tick.
 every time. A `cue` on a `movement` or `station` block overrides it for that day only. The athlete's own
 notes (seat height, pin positions) are stored on the phone, never in the plan.
 
+### Lift library and unplanned lifts (v3.2)
+
+There is no LIFTS tab. Each job has moved:
+
+- **Unplanned work:** "+ Add lift" on TODAY. The picker lists `plan.movements` first, then lifts logged in the
+  last 42 days, then "Show all". "New lift" creates a phone-only lift: name, kg step, spinal yes/no.
+- **History, working kg and notes:** LOG › By lift.
+
+Lifts are never deleted, because past session files use their ids. `plan.movements` merges into the phone's
+library as before. Phone-only lifts carry `added: "YYYY-MM-DD"`. To make one a plan lift, add a movement with
+the same `id`.
+
+### Watch pushes
+
+Push only runs to the Garmin watch. Weighted and gym sessions are logged in this app, never pushed.
+
 ## Morning readiness (`data/readiness/YYYY-MM-DD.json`, v3.1)
 
 The coaching chat already writes one file a day from the Garmin data. The app reads today's file with the
@@ -75,6 +91,7 @@ Same shape as before. New optional fields:
 - steps: `block_id`, `secs`
 - sets: `edited` (changed after logging), `rpe_carried` (effort carried over from the previous set and not re-tapped), `block_id`
 - station sets: `kind: "station"`, `m`, `secs`
+- `unplanned` (v3.2): ids of lifts added with "+ Add lift"; their sets carry `unplanned: true` and count only as `extra` in `plan_check`, never toward a planned lift.
 - `plan_check` (v3.1): how this session compared with that day's plan:
   `{ status, planned_sets, done_sets, planned_steps, done_steps, lifts: [{ id, planned, done, status, plan_kg?, top_kg? }], extra: [ids] }`.
   - `status` is `done` (as planned), `partial` (modified: fewer sets, or a top set below the plan kg), `stopped` (any symptom 3+, or back = stop) or `missed`.

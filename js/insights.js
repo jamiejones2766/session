@@ -30,7 +30,7 @@ export function planCheck(day, sessions, date, movements = []) {
       planIds.add(id);
       const m = movements.find((x) => x.id === b.id);
       const rx = prescription(b, b.type === "station" ? { sets: 1, reps: 1 } : m);
-      const mine = sets.filter((s) => s.id === id);
+      const mine = sets.filter((s) => s.id === id && !s.unplanned);
       const top = mine.length ? Math.max(...mine.map((s) => +s.kg || 0)) : null;
       const light = rx.kg != null && top != null && top < rx.kg - 0.01;
       const status = mine.some((s) => s.sym >= 3) ? "stopped" : !mine.length ? "missed" : mine.length >= rx.sets && !light ? "done" : "partial";
@@ -43,7 +43,8 @@ export function planCheck(day, sessions, date, movements = []) {
       if (st) { doneSteps++; if (st.sym >= 3) stepStop = true; }
     }
   });
-  const extra = [...new Set(sets.filter((s) => !planIds.has(s.id)).map((s) => s.id))];
+  // Lifts added with "+ Add lift" are extras even when the same lift is also planned that day.
+  const extra = [...new Set(sets.filter((s) => s.unplanned || !planIds.has(s.id)).map((s) => s.id))];
   const any = sets.length || pooled.steps.length || sessions.some((s) => (s.rounds || []).length);
   let status;
   if (!any) status = plannedSets + plannedSteps ? "missed" : "none"; // nothing was planned to log

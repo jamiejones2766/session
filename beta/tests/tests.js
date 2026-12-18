@@ -5,6 +5,7 @@ import { newSession, addSet, editSet, deleteSet, toggleStep, findStep, isStale, 
 import { mergeHistory, liftHistory, suggestNext, symptomTrend, describeSets } from "../js/history.js";
 import { amrapElapsed } from "../js/timers.js";
 import { planCheck, diffPlans, readinessView, stationId } from "../js/insights.js";
+import { SEED, initialLibrary, liftCatalog, newLiftId, liftsWithHistory } from "../js/lifts.js";
 
 const results = [];
 function test(name, fn) {
@@ -264,6 +265,52 @@ test("readinessView reads the coach's daily file: verdict, headline, flags from 
   ok(/^\d\d:\d\d$/.test(v.at), "time of day");
   eq(readinessView({ verdict: "shorten", hrv_ms: 42 }).tone, "bad");
   eq(readinessView({ verdict: "go", hrv_ms: 60, rhr_bpm: 46, sleep_min: 450 }).tone, "ok");
+});
+
+/* ── lift library ── */
+test("initialLibrary: stored lifts always win; seed only with nothing stored and no plan", () => {
+  const stored = { movements: [{ id: "x", name: "X", kg: 5 }], notes: { x: "n" } };
+  eq(initialLibrary(stored, false), { lib: stored, seeded: false });
+  eq(initialLibrary(stored, true).lib.movements.length, 1);
+  eq(initialLibrary(null, true), { lib: { movements: [] }, seeded: false });
+  eq(initialLibrary({ movements: [], notes: { a: "b" } }, true).lib, { movements: [], notes: { a: "b" } });
+  const s = initialLibrary(null, false);
+  eq([s.seeded, s.lib.movements.length], [true, SEED.length]);
+  s.lib.movements[0].kg = 999;
+  ok(SEED[0].kg !== 999, "seed copied, not shared");
+});
+test("liftCatalog: plan lifts first, then logged in the last 42 days, then the rest by name", () => {
+  const library = ["a", "b", "c", "d", "e"].map((id) => ({ id, name: id.toUpperCase() }));
+  const sessions = [
+    { date: "2026-12-10", sets: [{ id: "d" }, { id: "a" }] },
+    { date: "2026-12-16", sets: [{ id: "c" }, { id: "ghost" }] },
+    { date: "2026-10-01", sets: [{ id: "e" }] }, // older than 42 days
+  ];
+  const c = liftCatalog({ library, planIds: ["b", "a", "zz"], sessions, today: "2026-12-18" });
+  eq(c.plan.map((m) => m.id), ["b", "a"]);
+  eq(c.recent.map((m) => m.id), ["c", "d"]);
+  eq(c.rest.map((m) => m.id), ["e"]);
+});
+test("newLiftId: slug from the name, never reusing an id (old ids live in past session files)", () => {
+  eq(newLiftId("Cable Fly", []), "cablefly");
+  eq(newLiftId("Cable Fly", ["cablefly", "cablefly2"]), "cablefly3");
+  eq(newLiftId("!!", []), "lift");
+});
+test("liftsWithHistory: every logged lift, most recent first, sessions counted once", () => {
+  const l = liftsWithHistory([
+    { date: "2026-12-10", sets: [{ id: "a", name: "A" }, { id: "a", name: "A" }] },
+    { date: "2026-12-16", sets: [{ id: "b", name: "B" }, { id: "a", name: "A" }] },
+  ]);
+  eq(l, [{ id: "b", name: "B", last: "2026-12-16", sessions: 1 }, { id: "a", name: "A", last: "2026-12-16", sessions: 2 }]);
+});
+test("planCheck: a lift added with + Add lift is an extra, even if the same lift is planned", () => {
+  const day = dayFx();
+  const c = planCheck(day, [S1([dl(80), dl(80), dl(80), { id: "sledpush", kg: 150 }, { id: "sledpush", kg: 150 }, { id: "curl", kg: 10, unplanned: true }, { ...dl(60), unplanned: true }])], "2026-12-18", MV);
+  eq(c.status, "done");
+  eq(c.lifts[0].done, 3, "unplanned DL sets don't count toward the planned DL");
+  eq(c.extra, ["curl", "dl"]);
+  const onlyExtra = planCheck(day, [S1([{ id: "curl", kg: 10, unplanned: true }])], "2026-12-18", MV);
+  eq([onlyExtra.status, onlyExtra.extra], ["partial", ["curl"]]);
 });
 /* ── report ── */
 const pass = results.filter((r) => r[0]).length;

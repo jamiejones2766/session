@@ -1,8 +1,8 @@
-const CACHE = "session-v11";
+const CACHE = "session-v12";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./manifest.json", "./icon-192.png", "./icon-512.png",
   "./js/main.js", "./js/store.js", "./js/util.js", "./js/plan.js", "./js/session.js", "./js/history.js",
-  "./js/sync.js", "./js/timers.js", "./js/fx.js", "./js/charts.js", "./js/specs.js", "./js/insights.js", "./js/views.js",
+  "./js/sync.js", "./js/timers.js", "./js/fx.js", "./js/charts.js", "./js/specs.js", "./js/insights.js", "./js/lifts.js", "./js/views.js",
 ];
 
 self.addEventListener("install", (e) => {

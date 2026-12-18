@@ -2,7 +2,7 @@
    (+ data-* args); main.js delegates clicks. No inline handlers, so plan
    text never ends up inside JavaScript. */
 import { S } from "./store.js";
-import { esc, fmt, localISO, parseISO, effClass, symClass } from "./util.js";
+import { esc, fmt, localISO, parseISO, effClass, symClass, kgStep } from "./util.js";
 import { chipDates, groupLabel } from "./plan.js";
 import { findStep, hasContent } from "./session.js";
 import { liftHistory, topSet, bestE1rm, suggestNext, describeSets, symptomTrend } from "./history.js";
@@ -11,8 +11,9 @@ import { lineChart } from "./charts.js";
 import { ringOffset, RING_C } from "./timers.js";
 import { moveSpec, stationSpec, current, allSessions, coachCue } from "./specs.js";
 import { planCheck, readinessView, STATUS_LABEL } from "./insights.js";
+import { liftCatalog, liftsWithHistory } from "./lifts.js";
 
-const VERSION = "v3.1";
+const VERSION = "v3.2";
 const prettyDate = (iso, opts = { weekday: "short", day: "numeric", month: "short" }) => parseISO(iso).toLocaleDateString("en-GB", opts);
 const spinePill = `<span class="pill spine" title="spinal: effort + symptom required">SPINE</span>`;
 const btns = (vals, act, sel, cls, extra = "") => vals.map((n) => `<button class="rpebtn ${sel(n)}" data-act="${act}" data-n="${n}" ${extra}>${n}</button>`).join("");
@@ -84,10 +85,11 @@ function setTable(spec, sets, last, cur, need, idAttrs, rx) {
 }
 
 export function loggerCard(spec, { showLast = false } = {}) {
-  const sets = S.session.sets.filter((s) => s.id === spec.id);
+  const sets = S.session.sets.filter((s) => s.id === spec.id && !!s.unplanned === !!spec.unplanned);
   const done = sets.length;
   const rx = spec.rx;
-  const open = S.ui.openMove === spec.id;
+  const openKey = spec.unplanned ? "u:" + spec.id : spec.id;
+  const open = S.ui.openMove === openKey;
   const cur = current(spec);
   const hist = liftHistory(allSessions(), spec.id);
   const last = hist[0];
@@ -100,16 +102,17 @@ export function loggerCard(spec, { showLast = false } = {}) {
 
   const state = symAlert ? "alert" : done >= rx.sets ? "complete" : done ? "partial" : "";
   const pct = Math.min(100, Math.round((done / Math.max(1, rx.sets)) * 100));
-  const head = `<button class="row" data-act="open" data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}">
+  const uAttr = spec.unplanned ? ` data-u="1"` : "";
+  const head = `<button class="row" data-act="open" data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}"${uAttr}>
     <span class="rowmain">
-      <span class="tags">${spec.spinal ? spinePill : ""}${spec.station ? `<span class="pill station">STATION</span>` : ""}</span>
+      <span class="tags">${spec.unplanned ? `<span class="pill extra">ADDED</span>` : ""}${spec.spinal ? spinePill : ""}${spec.station ? `<span class="pill station">STATION</span>` : ""}</span>
       <span class="mname">${esc(spec.name)}</span>
       <span class="msub">${target}</span>
       ${showLast || (!open && last) ? `<span class="msub dim">${esc(lastLine)}</span>` : ""}</span>
     <span class="count"><b>${done}</b><i>/${rx.sets}</i><span class="pips">${pips}</span></span>
     <span class="rowbar" style="width:${pct}%"></span>
   </button>`;
-  const wrap = (inner) => `<div class="card ${state} ${open ? "open" : ""}" id="card-${esc(spec.bid || spec.id)}">${inner}</div>`;
+  const wrap = (inner) => `<div class="card ${state} ${open ? "open" : ""}" id="card-${esc(spec.unplanned ? "u-" + spec.id : spec.bid || spec.id)}">${inner}</div>`;
   if (!open) return wrap(head);
 
   const editingHere = S.ui.editing && sets.some((s) => s.t === S.ui.editing.t);
@@ -121,7 +124,7 @@ export function loggerCard(spec, { showLast = false } = {}) {
   const effSel = (n) => (cur.rpe === n ? (cur.confirmed ? effClass(n) : "sugg") : "");
   const need = spec.spinal && (cur.rpe == null || !cur.confirmed || cur.sym == null);
   const logLabel = `LOG SET ${done + 1} — ${cur.kg} kg${cur.reps != null ? ` × ${cur.reps}` : ""}${cur.m != null ? ` · ${cur.m} m` : ""}${cur.secs != null ? ` · ${fmt(cur.secs)}` : ""}`;
-  const idAttrs = `data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}"`;
+  const idAttrs = `data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}"${uAttr}`;
 
   return wrap(`${head}<div class="logger">
     ${cueBox(spec.id, spec.cue)}
@@ -138,7 +141,8 @@ export function loggerCard(spec, { showLast = false } = {}) {
     <div class="rperow">${btns([0, 1, 2, 3, 4, 5], "sym", (n) => (cur.sym === n ? symClass(n) : ""), "", idAttrs)}</div>` : ""}
     ${symAlert ? `<div class="banner">Symptom 3+ — stop this lift. Log it, then move on.</div>` : ""}
     <button class="big" ${need ? "disabled" : ""} data-act="logSet" ${idAttrs} data-rest="${rx.rest || ""}">${logLabel}</button>`}
-    <button class="link" data-act="liftDetail" data-id="${esc(spec.id)}">history &amp; progress ›</button>
+    <div class="cardfoot"><button class="link" data-act="liftDetail" data-id="${esc(spec.id)}">history &amp; progress ›</button>
+    ${spec.unplanned && !done ? `<button class="link dim" data-act="removeAdded" data-id="${esc(spec.id)}">remove from today</button>` : ""}</div>
   </div>`);
 }
 
@@ -292,6 +296,48 @@ function changesCard() {
   </div>`;
 }
 
+/** Lifts added to today's session with "+ Add lift", then the button itself. Today only. */
+function addedSection(date) {
+  if (date !== localISO()) return "";
+  const ids = S.session.date === date ? S.session.unplanned || [] : [];
+  const cards = ids.map((id) => { const m = S.blockState.movements.find((x) => x.id === id); return m ? loggerCard({ ...moveSpec(m, null), unplanned: true }) : ""; }).join("");
+  return `${ids.length ? `<div class="small">Added today</div>` : ""}${cards}
+    <button class="addlift" data-act="pickerOpen"><span>+</span> Add lift</button>`;
+}
+
+/** The "+ Add lift" sheet: search, plan lifts, recent lifts, show all, new lift. */
+export function liftPicker() {
+  const p = S.ui.picker;
+  if (!p) return "";
+  if (p.creating) return `<div class="kpwrap" data-act="pickerClose"><div class="kp picker" data-act="noop">
+    <div class="kplabel">New lift</div>
+    <input class="field" data-input="pickNewName" placeholder="Name, e.g. Cable Fly" value="${esc(p.newName)}" autocomplete="off">
+    <div class="rpelab">kg step</div>
+    <div class="rperow">${[0.5, 1, 2.5, 5].map((v) => `<button class="rpebtn plain ${p.newStep === v ? "sel-lo" : ""}" data-act="pickStep" data-v="${v}">${v}</button>`).join("")}</div>
+    <div class="rpelab">Spinal load? <span class="rpehint">yes = effort + symptom every set</span></div>
+    <div class="flex"><button class="big ${p.newSpinal ? "" : "quiet"}" data-act="pickSpinal" data-v="1">YES</button><button class="big ${p.newSpinal ? "quiet" : ""}" data-act="pickSpinal" data-v="0">NO</button></div>
+    <div class="flex"><button class="big quiet" data-act="pickBack">BACK</button><button class="big" data-act="createLift">ADD LIFT</button></div>
+  </div></div>`;
+  const planIds = (Array.isArray(S.rawPlan?.movements) ? S.rawPlan.movements : []).map((m) => m && m.id).filter(Boolean);
+  const cat = liftCatalog({ library: S.blockState.movements, planIds, sessions: allSessions(), today: localISO() });
+  const q = (p.q || "").toLowerCase();
+  const row = (m) => `<button class="pkrow ${q && !String(m.name).toLowerCase().includes(q) ? "hide" : ""}" data-act="pickLift" data-id="${esc(m.id)}" data-q="${esc(String(m.name).toLowerCase())}">
+      <span>${esc(m.name)}</span>${m.spinal ? spinePill : ""}</button>`;
+  const group = (title, list) => list.length ? `<div class="pkgroup"><div class="pkhead">${title}</div>${list.map(row).join("")}</div>` : "";
+  // A search looks through everything; otherwise "Show all" reveals the rest.
+  const showRest = p.showAll || q;
+  return `<div class="kpwrap" data-act="pickerClose"><div class="kp picker" data-act="noop">
+    <div class="kplabel">Add a lift to today</div>
+    <input class="field" type="search" data-input="pickSearch" placeholder="Search lifts" value="${esc(p.q || "")}" autocomplete="off">
+    <div class="pklist">
+      ${group("In the plan", cat.plan)}${group("Logged in the last 6 weeks", cat.recent)}
+      ${cat.rest.length ? `<button class="pkmore ${showRest ? "hide" : ""}" data-act="pickAll">Show all (${cat.rest.length} more)</button><div class="pkrest ${showRest ? "" : "hide"}">${group("All other lifts", cat.rest)}</div>` : ""}
+      <div class="pknone ${q && ![...cat.plan, ...cat.recent, ...cat.rest].some((m) => String(m.name).toLowerCase().includes(q)) ? "" : "hide"}">No match.</div>
+    </div>
+    <div class="flex"><button class="big quiet" data-act="pickerClose">CLOSE</button><button class="big" data-act="pickNew">+ NEW LIFT</button></div>
+  </div></div>`;
+}
+
 export function vToday() {
   if (S.ui.showSettings) return vSettings();
   const t = localISO();
@@ -322,12 +368,12 @@ export function vToday() {
   const kicker = date === t ? `Today · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}` : `${date > t ? "Upcoming" : "Past"} · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}`;
   const stale = S.ui.stale ? staleCard() : "";
   if (!day) return `<div class="page">${stale}${changes}${chips}<div class="hero"><div class="kicker">${kicker}</div><div class="daytitle">Rest day</div>
-    <div class="msub">Nothing scheduled. LIFTS has the full library.</div>${ready}</div>${head}</div>`;
+    <div class="msub">Nothing scheduled.</div>${ready}</div>${addedSection(date)}${head}</div>`;
   const blocks = day.blocks || [];
   const work = blocks.filter((b) => b && (b.type === "movement" || b.type === "station"));
   const steps = blocks.filter((b) => b && b.type === "step");
   // Everything logged on this date: finished sessions plus the live one.
-  const pool = { sets: sessionsOn(date).flatMap((s) => s.sets || []), steps: sessionsOn(date).flatMap((s) => s.steps || []) };
+  const pool = { sets: sessionsOn(date).flatMap((s) => s.sets || []).filter((s) => !s.unplanned), steps: sessionsOn(date).flatMap((s) => s.steps || []) };
   let planned = 0, doneSets = 0;
   for (const b of work) {
     const spec = b.type === "station" ? stationSpec(b) : (() => { const m = S.blockState.movements.find((x) => x.id === b.id); return m && moveSpec(m, b); })();
@@ -356,6 +402,7 @@ export function vToday() {
     </div>
     ${mainStrip(day, pool)}
     ${renderBlocks(day, date)}
+    ${addedSection(date)}
     ${head}
   </div>`;
 }
@@ -381,13 +428,23 @@ export function vSettings() {
   </div>`;
 }
 
-/* ── LIFTS ── */
-export function vLift() {
+/* ── LOG › By lift ── */
+/** Every lift with history: name, last session, top set. Tap for its chart and settings. */
+function vByLift() {
   if (S.ui.liftDetail) return vLiftDetail(S.ui.liftDetail);
-  return `<div class="page">
-    <p class="hint">Working loads and last session. TODAY uses these; use this tab for unplanned work.</p>
-    ${S.blockState.movements.map((m) => loggerCard(moveSpec(m, null), { showLast: true })).join("")}
-  </div>`;
+  const all = allSessions();
+  const lifts = liftsWithHistory(all);
+  if (!lifts.length) return `<p class="hint">No lifts logged yet.${S.remote.at ? "" : ` <button class="link" data-act="pullRepo">pull history from repo</button>`}</p>`;
+  return lifts.map((l) => {
+    const m = S.blockState.movements.find((x) => x.id === l.id);
+    const last = liftHistory(all, l.id)[0];
+    const top = last ? topSet(last.sets) : null;
+    return `<button class="hist liftrow" data-act="liftDetail" data-id="${esc(l.id)}">
+      <div class="histhead"><span class="mname" style="font-size:15px">${esc(m?.name || l.name)} ${m?.spinal ? spinePill : ""}</span><span class="tilego">›</span></div>
+      <div class="msub">last ${prettyDate(l.last)}${top ? ` · top ${top.kg} kg × ${top.reps}` : ""} · ${l.sessions} session${l.sessions === 1 ? "" : "s"}</div>
+      ${m ? `<div class="msub dim">working ${m.kg} kg${S.blockState.notes?.[l.id] ? " · has note" : ""}</div>` : ""}
+    </button>`;
+  }).join("");
 }
 
 function vLiftDetail(id) {
@@ -404,14 +461,20 @@ function vLiftDetail(id) {
   });
   const best = hist.length ? Math.max(...hist.map((h) => bestE1rm(h.sets))) : 0;
   const r = S.remote;
-  return `<div class="page">
-    <button class="back" data-act="liftBack">← lifts</button>
+  return `<div class="liftdetail">
+    <button class="back" data-act="liftBack">← all lifts</button>
     <div class="daytitle" style="font-size:21px">${esc(name)} ${m?.spinal ? spinePill : ""}</div>
     <div class="stats">
       <div><b>${hist.length}</b><span>sessions</span></div>
       <div><b>${hist[0] ? topSet(hist[0].sets).kg : "—"}</b><span>last top kg</span></div>
       <div><b>${best ? Math.round(best) : "—"}</b><span>best est. 1RM</span></div>
     </div>
+    ${m ? `<div class="small">Working weight <span class="rpehint">used as the starting kg next time</span></div>
+    <div class="stepper">
+      <button class="stepbtn" data-act="libBump" data-id="${esc(id)}" data-d="${-kgStep(m, m.kg)}">−</button>
+      <button class="stepcore" data-act="keypad" data-lib="${esc(id)}" data-f="kg"><div class="stepval">${m.kg}</div><div class="steplbl">kg · tap</div></button>
+      <button class="stepbtn" data-act="libBump" data-id="${esc(id)}" data-d="${kgStep(m, m.kg)}">+</button></div>` : ""}
+    <div class="small">Notes</div>
     ${cueBox(id, coachCue(id, null))}
     <div class="seg">
       <button class="${metric === "kg" ? "on" : ""}" data-act="metric" data-m="kg">Top set kg</button>
@@ -534,6 +597,8 @@ function sessionDetail(h) {
 }
 
 export function vLog() {
+  const seg = `<div class="seg"><button class="${S.ui.logView !== "lift" ? "on" : ""}" data-act="logView" data-v="sessions">Sessions</button><button class="${S.ui.logView === "lift" ? "on" : ""}" data-act="logView" data-v="lift">By lift</button></div>`;
+  if (S.ui.logView === "lift") return `<div class="page">${seg}${vByLift()}</div>`;
   const col = { fine: "var(--go)", grumble: "var(--rest)", stop: "var(--danger)" };
   const pending = S.history.filter((h) => !h.synced).length;
   const all = allSessions();
@@ -541,6 +606,7 @@ export function vLog() {
   const pts = trend.map((p) => ({ label: prettyDate(p.date, { day: "numeric", month: "short" }), y: p.y, text: `${prettyDate(p.date)} · max symptom ${p.y} (${p.n} spinal entries)` }));
   const shown = all.slice(0, S.ui.logLimit || 40);
   return `<div class="page">
+    ${seg}
     ${pending ? `<button class="big quiet" data-act="syncNow">SYNC ${pending} PENDING SESSION${pending > 1 ? "S" : ""}</button><p class="hint">${esc(S.ui.syncMsg)}</p>` : ""}
     <div class="small">Back · max symptom per session, 30 days</div>
     ${lineChart(pts, { id: "sym", tip: S.ui.chartTip.sym, yMin: 0, yMax: 5, threshold: { y: 2, label: "stop above 2" }, title: "max symptom per session", fmtY: (v) => v })}
