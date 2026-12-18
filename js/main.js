@@ -5,6 +5,7 @@ import { newSession, isStale, ensureToday, addSet, editSet, deleteSet, removeSet
 import { fetchPlan, pushSession, syncUnsent, pullRemoteSessions } from "./sync.js";
 import * as T from "./timers.js";
 import { toast, buzz, clearToast } from "./fx.js";
+import { planCheck } from "./insights.js";
 import { specFor, findBlock, current } from "./specs.js";
 import { vToday, vLift, vTimers, vFinish, vLog, restBar, keypad } from "./views.js";
 
@@ -38,6 +39,9 @@ const A = {
   toggleGrp(d) { const k = u().selectedDate + ":" + d.g; u().grpOpen[k] = !u().grpOpen[k]; },
   noteToggle(d) { const k = u().selectedDate + d.bid; u().noteOpen[k] = !u().noteOpen[k]; },
   jump(d) { u().openMove = d.id; u().scrollTo = "card-" + (d.bid || d.id); },
+  dismissChanges() { S.planChanges = null; save(KEYS.changes, null); },
+  noteEdit(d) { u().noteEdit = d.id; u().focusNote = true; },
+  noteDone() { u().noteEdit = null; },
 
   /* logger */
   open(d) { u().openMove = u().openMove === d.id ? null : d.id; u().editing = null; },
@@ -184,6 +188,8 @@ const A = {
     if (!s.rpe || !s.back) return;
     const now = new Date();
     const done = { ...s, finished: now.toISOString(), synced: false, file: sessionPath(now) };
+    const pday = S.plan?.days?.[s.date];
+    if (pday) { const c = planCheck(pday, [s], s.date, S.blockState.movements); done.plan_check = { status: c.status, planned_sets: c.planned_sets, done_sets: c.done_sets, planned_steps: c.planned_steps, done_steps: c.done_steps, lifts: c.lifts.map(({ id, planned, done: n, status, plan_kg, top_kg }) => ({ id, planned, done: n, status, ...(plan_kg != null ? { plan_kg } : {}), ...(top_kg != null ? { top_kg } : {}) })), extra: c.extra }; }
     // Save locally first, push after: a killed app can never lose or double-save it.
     S.history = [done, ...S.history].slice(0, 100);
     saveHistory();
@@ -238,6 +244,11 @@ const A = {
 const INPUT = {
   cfgField(el) { S.cfg[el.dataset.f] = el.value.trim(); save(KEYS.cfg, S.cfg); },
   finNotes(el) { S.session.notes = el.value; saveLive(); },
+  liftNote(el) {
+    const id = el.dataset.id, v = el.value.trim();
+    if (v) S.blockState.notes[id] = el.value; else delete S.blockState.notes[id];
+    saveLibrary();
+  },
 };
 
 /* ── render ── */
@@ -281,6 +292,11 @@ export function render() {
   if (c2) {
     c2.scrollLeft = chipX;
     if (!chipX) { const on = c2.querySelector(".chip.on"); if (on) c2.scrollLeft = on.offsetLeft - 8; }
+  }
+  if (u().focusNote) {
+    u().focusNote = false;
+    const ta = document.querySelector(".cueedit");
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
   }
   if (u().scrollTo) {
     const el = document.getElementById(u().scrollTo);

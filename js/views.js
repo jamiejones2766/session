@@ -9,9 +9,10 @@ import { liftHistory, topSet, bestE1rm, suggestNext, describeSets, symptomTrend 
 import { planAge } from "./sync.js";
 import { lineChart } from "./charts.js";
 import { ringOffset, RING_C } from "./timers.js";
-import { moveSpec, stationSpec, current, allSessions } from "./specs.js";
+import { moveSpec, stationSpec, current, allSessions, coachCue } from "./specs.js";
+import { planCheck, readinessView, STATUS_LABEL } from "./insights.js";
 
-const VERSION = "v3.0";
+const VERSION = "v3.1";
 const prettyDate = (iso, opts = { weekday: "short", day: "numeric", month: "short" }) => parseISO(iso).toLocaleDateString("en-GB", opts);
 const spinePill = `<span class="pill spine" title="spinal: effort + symptom required">SPINE</span>`;
 const btns = (vals, act, sel, cls, extra = "") => vals.map((n) => `<button class="rpebtn ${sel(n)}" data-act="${act}" data-n="${n}" ${extra}>${n}</button>`).join("");
@@ -44,6 +45,42 @@ function setEditor(spec) {
     </div>
     <button class="big quiet" data-act="editCancel">CANCEL</button>
   </div>`;
+}
+
+/** Coach cue + my own note (seat height, pins, cues), edited inline. */
+function cueBox(id, coach) {
+  const mine = S.blockState.notes?.[id] || "";
+  const editing = S.ui.noteEdit === id;
+  return `<div class="cues">
+    ${coach ? `<div class="cue coach"><span class="cuelbl">Coach cue</span>${esc(coach)}</div>` : ""}
+    ${editing ? `<div class="cue mine editing"><span class="cuelbl">My note</span>
+        <textarea class="cueedit" data-input="liftNote" data-id="${esc(id)}" placeholder="Seat 4 · pins at 7 · brace before unrack">${esc(mine)}</textarea>
+        <button class="cuedone" data-act="noteDone">DONE</button></div>`
+      : mine ? `<button class="cue mine" data-act="noteEdit" data-id="${esc(id)}"><span class="cuelbl">My note <i>edit</i></span>${esc(mine)}</button>`
+      : `<button class="cueadd" data-act="noteEdit" data-id="${esc(id)}">+ note: seat, pins, cues</button>`}
+  </div>`;
+}
+
+/**
+ * Set table: one row per planned set. Logged rows show what was done (tap to
+ * edit); the next row is live with a one-tap tick; the rest show the target.
+ * PREV is the same set number from the last session of this lift.
+ */
+function setTable(spec, sets, last, cur, need, idAttrs, rx) {
+  const prev = (i) => { const p = last?.sets?.[i]; return p ? `${p.kg}×${p.reps}` : "—"; };
+  const extra = (x) => [x.m != null && x.m !== "" ? `${x.m}m` : "", x.secs ? fmt(x.secs) : ""].filter(Boolean).join(" ");
+  const val = (x) => `${x.kg}<i>×</i>${x.reps ?? 1}${extra(x) ? ` <em>${extra(x)}</em>` : ""}`;
+  const rows = sets.map((s, i) => `<button class="strow done ${s.sym >= 3 ? "bad" : ""}" data-act="editSet" data-t="${s.t}">
+      <span class="stn">${i + 1}</span><span class="stprev">${prev(i)}</span>
+      <span class="stval">${val(s)}${s.rpe != null ? ` <u>e${s.rpe}${s.rpe_carried ? "?" : ""}</u>` : ""}${s.sym != null ? ` <u class="${s.sym >= 3 ? "hi" : ""}">s${s.sym}</u>` : ""}${s.edited ? " ✎" : ""}</span>
+      <span class="sttick on">✓</span></button>`);
+  const n = sets.length;
+  rows.push(`<div class="strow live ${n >= rx.sets ? "extra" : ""}">
+      <span class="stn">${n >= rx.sets ? "+" : n + 1}</span><span class="stprev">${prev(n)}</span>
+      <span class="stval">${val({ ...cur, reps: cur.reps ?? 1 })}</span>
+      <button class="sttick" ${need ? "disabled" : ""} data-act="logSet" ${idAttrs} data-rest="${rx.rest || ""}" aria-label="log set ${n + 1}">✓</button></div>`);
+  for (let i = n + 1; i < rx.sets; i++) rows.push(`<div class="strow todo"><span class="stn">${i + 1}</span><span class="stprev">${prev(i)}</span><span class="stval">${val({ ...cur, reps: cur.reps ?? 1 })}</span><span class="sttick"></span></div>`);
+  return `<div class="settable"><div class="sthead"><span>Set</span><span>Prev</span><span>kg × reps</span><span></span></div>${rows.join("")}</div>`;
 }
 
 export function loggerCard(spec, { showLast = false } = {}) {
@@ -87,10 +124,11 @@ export function loggerCard(spec, { showLast = false } = {}) {
   const idAttrs = `data-id="${esc(spec.id)}" data-bid="${esc(spec.bid)}"`;
 
   return wrap(`${head}<div class="logger">
+    ${cueBox(spec.id, spec.cue)}
     ${last ? `<div class="lasttime"><span>Last time (${prettyDate(last.date)}): ${esc(describeSets(last.sets))}</span>
       ${sugg ? `<button class="usebtn" data-act="useKg" ${idAttrs} data-kg="${sugg.kg}">${sugg.kg === topSet(last.sets).kg ? "repeat" : "go"} ${sugg.kg} kg</button>` : ""}
       ${sugg ? `<span class="dim small2">${esc(sugg.why)}</span>` : ""}</div>` : ""}
-    ${sets.length ? `<div class="setchips">${sets.map(setChip).join("")}</div>` : ""}
+    ${setTable(spec, sets, last, cur, need, idAttrs, rx)}
     ${editingHere ? setEditor(spec) : `
     <div class="steprow">${stepper("kg", "kg", spec.step, cur.kg)}${cur.reps != null ? stepper("reps", "reps", 1, cur.reps) : ""}</div>
     ${cur.m != null || cur.secs != null ? `<div class="steprow">${cur.m != null ? stepper("m", "metres", spec.mStep || 5, cur.m) : ""}${cur.secs != null ? stepper("secs", "time", 5, cur.secs, fmt(cur.secs)) : ""}</div>` : ""}
@@ -181,13 +219,13 @@ function renderBlocks(day, date) {
 }
 
 /** Main-work strip: the day's lifts and stations up top, tap to jump. */
-function mainStrip(day) {
+function mainStrip(day, pool) {
   const work = (day.blocks || []).filter((b) => b && (b.type === "movement" || b.type === "station"));
   if (work.length < 2) return "";
   return `<div class="strip">${work.map((b) => {
     const spec = b.type === "station" ? stationSpec(b) : (() => { const m = S.blockState.movements.find((x) => x.id === b.id); return m && moveSpec(m, b); })();
     if (!spec) return "";
-    const n = S.session.sets.filter((s) => s.id === spec.id).length;
+    const n = pool.sets.filter((s) => s.id === spec.id).length;
     const full = n >= spec.rx.sets;
     return `<button class="stripitem ${full ? "full" : n ? "part" : ""}" data-act="jump" data-id="${esc(spec.id)}" data-bid="${esc(b.bid)}">${esc(spec.name.replace(/\s*\(.*\)$/, ""))} <b>${n}/${spec.rx.sets}</b></button>`;
   }).join("")}</div>`;
@@ -206,6 +244,54 @@ function staleCard() {
   </div>`;
 }
 
+/** Every session for a date: finished ones plus the live one if it is that day's. */
+export function sessionsOn(date) {
+  const out = allSessions().filter((h) => h.date === date);
+  if (S.session.date === date && hasContent(S.session)) out.push(S.session);
+  return out;
+}
+export function dayCheck(date) {
+  const day = S.plan?.days?.[date];
+  if (!day) return null;
+  return planCheck(day, sessionsOn(date), date, S.blockState.movements);
+}
+
+function readinessCard(date) {
+  const v = readinessView(S.readiness?.[date]);
+  if (!v) return "";
+  const stat = (k, val, sub, bad) => val == null ? "" : `<div class="rstat ${bad ? "bad" : ""}"><span>${k}</span><b>${val}</b>${sub ? `<i>${sub}</i>` : ""}</div>`;
+  const sleep = v.sleepMin != null ? `${Math.floor(v.sleepMin / 60)}h${String(v.sleepMin % 60).padStart(2, "0")}` : null;
+  return `<div class="ready r-${v.tone}">
+    <div class="rhead"><span class="rlbl">Readiness${v.at ? ` · ${esc(v.at)}` : ""}</span>${v.verdict ? `<span class="rverdict">${esc(v.verdict)}</span>` : ""}</div>
+    ${v.headline ? `<div class="rcall">${esc(v.headline)}</div>` : ""}
+    <div class="rstats">${stat("HRV", v.hrv, v.hrvAvg != null ? `7d ${Math.round(v.hrvAvg)}` : "", v.flags.hrvLow)}${stat("RHR", v.rhr, "", v.flags.rhrHigh)}${stat("Sleep", sleep, v.sleepScore != null ? `score ${v.sleepScore}` : "", v.flags.sleepLow)}</div>
+    ${v.reasons.length ? `<ul class="rreasons">${v.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    ${v.context ? `<div class="rnote">${esc(v.context)}</div>` : ""}
+  </div>`;
+}
+
+function changesCard() {
+  const c = S.planChanges;
+  const t = localISO();
+  const days = (c?.days || []).filter((d) => d.date >= t);
+  if (!days.length) return "";
+  const at = new Date(c.at);
+  const when = localISO(at) === t ? at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : prettyDate(localISO(at));
+  let shown = 0;
+  const MAX = 7;
+  const body = days.map((d) => {
+    const items = d.items.slice(0, Math.max(0, MAX - shown));
+    shown += items.length;
+    return items.length ? `<div class="chday"><b>${d.date === t ? "Today" : prettyDate(d.date)}</b>${items.map((i) => `<div class="chitem">${esc(i)}</div>`).join("")}</div>` : "";
+  }).join("");
+  const total = days.reduce((a, d) => a + d.items.length, 0);
+  return `<div class="changes">
+    <div class="chtitle">Plan updated ${esc(when)}</div>
+    ${body}${total > shown ? `<div class="chitem dim">+${total - shown} more</div>` : ""}
+    <button class="chok" data-act="dismissChanges">GOT IT</button>
+  </div>`;
+}
+
 export function vToday() {
   if (S.ui.showSettings) return vSettings();
   const t = localISO();
@@ -221,29 +307,35 @@ export function vToday() {
         ${S.planMeta.ok === false ? `<span class="warn">⚠ not refreshed${planAge() ? ` · last pull ${planAge()}` : ""}</span>` : `<span class="dim">pulled ${planAge() || "—"}</span>`}</div>
     </div>` : `<p class="hint">No plan loaded. <button class="link" data-act="refreshPlan">Pull plan from repo</button></p>`;
   const dates = chipDates(plan, t);
-  const loggedDates = new Set(allSessions().map((h) => h.date));
   const chips = dates.length ? `<div class="daychips">${dates.map((d) => {
     const pd = parseISO(d);
-    return `<button class="chip ${d === date ? "on" : ""} ${d === t ? "istoday" : ""} ${d < t ? "past" : ""}" data-act="pickDay" data-d="${d}">
+    const chk = d <= t ? dayCheck(d) : null;
+    // Past days show planned vs done; today only once something is logged.
+    const st = chk && chk.status !== "none" && (d < t || chk.status !== "missed") ? chk.status : "";
+    return `<button class="chip ${d === date ? "on" : ""} ${d === t ? "istoday" : ""} ${d < t ? "past" : ""}" data-act="pickDay" data-d="${d}" ${st ? `title="${STATUS_LABEL[st]}"` : ""}>
       <span class="cwd">${pd.toLocaleDateString("en-GB", { weekday: "short" })}</span><span class="cnum">${pd.getDate()}</span>
-      <span class="cdot ${loggedDates.has(d) ? "on" : ""}"></span></button>`;
+      <span class="cdot ${st ? "s-" + st : ""}"></span></button>`;
   }).join("")}</div>` : "";
   const day = plan?.days?.[date];
+  const ready = readinessCard(date);
+  const changes = changesCard();
   const kicker = date === t ? `Today · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}` : `${date > t ? "Upcoming" : "Past"} · ${prettyDate(date, { weekday: "long", day: "numeric", month: "short" })}`;
   const stale = S.ui.stale ? staleCard() : "";
-  if (!day) return `<div class="page">${stale}${chips}<div class="hero"><div class="kicker">${kicker}</div><div class="daytitle">Rest day</div>
-    <div class="msub">Nothing scheduled. LIFTS has the full library.</div></div>${head}</div>`;
+  if (!day) return `<div class="page">${stale}${changes}${chips}<div class="hero"><div class="kicker">${kicker}</div><div class="daytitle">Rest day</div>
+    <div class="msub">Nothing scheduled. LIFTS has the full library.</div>${ready}</div>${head}</div>`;
   const blocks = day.blocks || [];
   const work = blocks.filter((b) => b && (b.type === "movement" || b.type === "station"));
   const steps = blocks.filter((b) => b && b.type === "step");
+  // Everything logged on this date: finished sessions plus the live one.
+  const pool = { sets: sessionsOn(date).flatMap((s) => s.sets || []), steps: sessionsOn(date).flatMap((s) => s.steps || []) };
   let planned = 0, doneSets = 0;
   for (const b of work) {
     const spec = b.type === "station" ? stationSpec(b) : (() => { const m = S.blockState.movements.find((x) => x.id === b.id); return m && moveSpec(m, b); })();
     if (!spec) continue;
     planned += spec.rx.sets;
-    doneSets += Math.min(spec.rx.sets, S.session.sets.filter((s) => s.id === spec.id).length);
+    doneSets += Math.min(spec.rx.sets, pool.sets.filter((s) => s.id === spec.id).length);
   }
-  const stepsDone = steps.filter((b) => findStep(S.session, date, b.bid, blocks.indexOf(b))).length;
+  const stepsDone = steps.filter((b) => findStep(pool, date, b.bid, blocks.indexOf(b))).length;
   const totalUnits = planned + steps.length, doneUnits = doneSets + stepsDone;
   const pct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
   const meta = [
@@ -251,15 +343,18 @@ export function vToday() {
     work.length ? `<span class="meta"><b>${work.length}</b> ${work.length === 1 ? "lift" : "lifts"}</span>` : "",
     steps.length ? `<span class="meta"><b>${steps.length}</b> ${steps.length === 1 ? "step" : "steps"}</span>` : "",
   ].join("");
-  return `<div class="page">${stale}${chips}
+  const chk0 = date < t ? dayCheck(date) : null;
+  const chk = chk0 && chk0.status !== "none" ? chk0 : null;
+  return `<div class="page">${stale}${changes}${chips}
     <div class="hero">
       <div class="kicker">${kicker}</div>
       ${S.planMeta.ok === false ? `<button class="warnline" data-act="refreshPlan">⚠ Plan not refreshed${planAge() ? ` · last pull ${planAge()}` : ""} · tap to retry</button>` : ""}
       <div class="daytitle">${esc(day.title)}</div>
-      <div class="metas">${meta}</div>
+      <div class="metas">${meta}${chk ? `<span class="meta st-${chk.status}"><b>${STATUS_LABEL[chk.status]}</b></span>` : ""}</div>
+      ${ready}
       ${totalUnits ? `<div class="progress"><span style="width:${pct}%"></span></div><div class="progresslbl">${doneUnits} of ${totalUnits} done</div>` : ""}
     </div>
-    ${mainStrip(day)}
+    ${mainStrip(day, pool)}
     ${renderBlocks(day, date)}
     ${head}
   </div>`;
@@ -317,6 +412,7 @@ function vLiftDetail(id) {
       <div><b>${hist[0] ? topSet(hist[0].sets).kg : "—"}</b><span>last top kg</span></div>
       <div><b>${best ? Math.round(best) : "—"}</b><span>best est. 1RM</span></div>
     </div>
+    ${cueBox(id, coachCue(id, null))}
     <div class="seg">
       <button class="${metric === "kg" ? "on" : ""}" data-act="metric" data-m="kg">Top set kg</button>
       <button class="${metric === "e1rm" ? "on" : ""}" data-act="metric" data-m="e1rm">Est. 1RM (Epley)</button>
@@ -399,8 +495,17 @@ export function vFinish() {
   s.sets.forEach((x) => (byId[x.id] = byId[x.id] || []).push(x));
   const backBtn = (id, label, col) => `<button class="big backbtn ${s.back === id ? "on" : ""}" style="${s.back === id ? `background:${col};color:#0A0E13` : ""}" data-act="finBack" data-b="${id}">${label}</button>`;
   const editing = u.editing;
+  const pday = S.plan?.days?.[s.date];
+  const chk = pday && hasContent(s) ? planCheck(pday, [s], s.date, S.blockState.movements) : null;
+  const vs = chk ? `<div class="small">Planned vs done · ${esc(pday.title || "")}</div>
+    <div class="vs st-${chk.status}">
+      <div class="vshead"><b>${STATUS_LABEL[chk.status]}</b><span>${[chk.planned_sets ? `${chk.done_sets}/${chk.planned_sets} sets` : "", chk.planned_steps ? `${chk.done_steps}/${chk.planned_steps} steps` : ""].filter(Boolean).join(" · ")}</span></div>
+      ${chk.lifts.map((l) => `<div class="vsrow st-${l.status}"><span class="vsdot"></span><span class="vsname">${esc(l.name)}</span><span class="vsn">${l.done}/${l.planned}${l.plan_kg != null && l.top_kg != null && l.top_kg !== l.plan_kg ? ` · ${l.top_kg} of ${l.plan_kg} kg` : ""}</span></div>`).join("")}
+      ${chk.extra.length ? `<div class="vsrow"><span class="vsdot"></span><span class="vsname dim">Off-plan: ${esc(chk.extra.map((id) => (s.sets.find((x) => x.id === id) || {}).name || id).join(", "))}</span></div>` : ""}
+    </div>` : "";
   return `<div class="page">
     ${s.date !== localISO() && hasContent(s) ? `<div class="banner soft">This session is dated ${prettyDate(s.date)}.</div>` : ""}
+    ${vs}
     <div class="small">This session · ${s.sets.length} sets · ${s.steps.length} steps · ${s.rounds.length} rounds</div>
     ${Object.entries(byId).map(([id, sets]) => `<div class="hist"><div class="mname" style="font-size:15px">${esc(sets[0].name)}</div>
       <div class="setchips">${sets.map(setChip).join("")}</div>
@@ -445,8 +550,11 @@ export function vLog() {
       const k = (typeof h.finished === "string" ? h.finished : h.file) || h.date;
       const open = S.ui.logOpen[k];
       const maxSym = Math.max(-1, ...[...(h.sets || []), ...(h.steps || [])].filter((x) => x.sym != null).map((x) => +x.sym));
+      // Saved verdict first; older sessions are checked against the cached plan if it still has that day.
+      const st0 = h.plan_check?.status || (S.plan?.days?.[h.date] ? planCheck(S.plan.days[h.date], [h], h.date, S.blockState.movements).status : "");
+      const st = STATUS_LABEL[st0] ? st0 : "";
       return `<button class="hist logcard" data-act="logToggle" data-k="${esc(k)}">
-        <div class="histhead"><span class="mname" style="font-size:15px">${prettyDate(h.date, { weekday: "short", day: "numeric", month: "short" })} ${h.fromRepo ? "" : h.synced ? "✓" : "⏳"}</span>
+        <div class="histhead"><span class="mname" style="font-size:15px">${prettyDate(h.date, { weekday: "short", day: "numeric", month: "short" })} ${h.fromRepo ? "" : h.synced ? "✓" : "⏳"}${st ? ` <span class="stpill st-${st}">${STATUS_LABEL[st]}</span>` : ""}</span>
           <span class="mono" style="color:${col[h.back] || "var(--mut)"}">RPE ${h.rpe ?? "—"} · ${esc(h.back ?? "—")}</span></div>
         <div class="msub">${(h.sets || []).length} sets${h.steps?.length ? ` · ${h.steps.length} steps` : ""}${h.rounds?.length ? ` · ${h.rounds.length} rounds` : ""}${maxSym >= 0 ? ` · max sym ${maxSym}` : ""}${h.fromRepo ? " · repo" : ""}</div>
         ${open ? sessionDetail(h) : ""}</button>`;

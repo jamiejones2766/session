@@ -40,6 +40,33 @@ Everything that already works keeps working. These are **new optional fields**; 
 Ticks are keyed by a stable block id derived from the block's type and label. Set `"bid": "..."` only if you
 want to rename a step mid-day and keep its tick.
 
+### Coach cues (v3.1)
+
+`"cue": "Brace before unrack · drive through heels"` on a `plan.movements[]` entry shows on that lift
+every time. A `cue` on a `movement` or `station` block overrides it for that day only. The athlete's own
+notes (seat height, pin positions) are stored on the phone, never in the plan.
+
+## Morning readiness (`data/readiness/YYYY-MM-DD.json`, v3.1)
+
+The coaching chat already writes one file a day from the Garmin data. The app reads today's file with the
+plan and shows it on TODAY. If the file is missing, the app shows no readiness card. Fields the app uses:
+
+- Numbers: `hrv_ms`, `hrv_7d_avg_ms`, `rhr_bpm`, `sleep_min`, `sleep_score`.
+- `verdict`: `shorten`/`rest` show red, `hold` amber, anything else green.
+- Text: `headline` and the `reasons[]` list. `context` is shown too, if it's text.
+- `checks{}` (`hrv_below_45`, `rhr_50_or_more`, the sleep checks) highlight the matching number.
+- `generated_at` is shown as the time of the reading.
+
+The chat applies the plan's rules and sets the verdict; the app only displays it. Only the last 14 days
+are kept on the phone.
+
+## Plan changes (v3.1)
+
+When a refresh changes any day from today to +7 (title, blocks added or removed, a changed prescription,
+an edited coach note), TODAY shows a "Plan updated" card listing the changes until it's dismissed. Blocks
+are matched by their stable id, so give a block a `bid` if you rename it and want it to read as changed
+rather than removed and added.
+
 ## Session files (`data/sessions/*.json`)
 
 Same shape as before. New optional fields:
@@ -48,6 +75,11 @@ Same shape as before. New optional fields:
 - steps: `block_id`, `secs`
 - sets: `edited` (changed after logging), `rpe_carried` (effort carried over from the previous set and not re-tapped), `block_id`
 - station sets: `kind: "station"`, `m`, `secs`
+- `plan_check` (v3.1): how this session compared with that day's plan:
+  `{ status, planned_sets, done_sets, planned_steps, done_steps, lifts: [{ id, planned, done, status, plan_kg?, top_kg? }], extra: [ids] }`.
+  - `status` is `done` (as planned), `partial` (modified: fewer sets, or a top set below the plan kg), `stopped` (any symptom 3+, or back = stop) or `missed`.
+  - On lifting days the lifts decide it; on steps-only days (runs) the steps do.
+  - `extra` lists lifts logged that weren't in the plan.
 
 `sym` stays separate from `rpe`. Filenames now include seconds plus a 4-character suffix
 (`2026-12-17-18-41-07-a4xz.json`), so two saves in one minute can't collide.

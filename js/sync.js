@@ -2,6 +2,7 @@
    and history pull (repo's data/sessions, for lift history beyond 100). */
 import { S, KEYS, save, setPlan } from "./store.js";
 import { trimPlan } from "./plan.js";
+import { diffPlans } from "./insights.js";
 import { legacyPath } from "./session.js";
 import { addDays, localISO } from "./util.js";
 
@@ -16,18 +17,64 @@ export function planAge() {
   return hrs < 24 ? `${hrs}h ago` : `${Math.floor(hrs / 24)}d ago`;
 }
 
+/**
+ * data/readiness/YYYY-MM-DD.json, written by the coaching chat each morning.
+ * Fetches today's file into a 14-day cache. Optional: a missing file (not
+ * written yet, or a day off) is not an error.
+ */
+async function fetchReadiness() {
+  const t = localISO();
+  try {
+    const r = await fetch(raw(`data/readiness/${t}.json`), { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (!j || typeof j !== "object") return;
+    const from = addDays(t, -14);
+    const keep = {};
+    for (const [d, v] of Object.entries(S.readiness || {})) if (d >= from) keep[d] = v;
+    keep[t] = j;
+    S.readiness = keep;
+    save(KEYS.readiness, keep);
+  } catch (e) { /* readiness is a nicety; never block the plan on it */ }
+}
+
+/** Remember what a refresh changed (today to +7 days) until it is dismissed. */
+function noteChanges(oldPlan) {
+  if (!oldPlan) return;
+  const t = localISO();
+  const diff = diffPlans(oldPlan, S.plan, t, addDays(t, 7), S.blockState.movements);
+  if (!diff.length) return;
+  const prev = S.planChanges?.days || [];
+  const merged = [...diff];
+  for (const p of prev) {
+    if (p.date < t) continue;
+    const same = merged.find((x) => x.date === p.date);
+    if (same) same.items = [...same.items, ...p.items.filter((i) => !same.items.includes(i))];
+    else merged.push(p);
+  }
+  merged.sort((a, b) => a.date.localeCompare(b.date));
+  S.planChanges = { at: Date.now(), days: merged };
+  save(KEYS.changes, S.planChanges);
+}
+
 /** Returns { ok, why }. The caller toasts and renders. */
 export async function fetchPlan() {
+  const ready = fetchReadiness();
   try {
     const r = await fetch(raw("data/plan.json"), { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const p = await r.json();
+    const before = S.plan;
+    const sameAsCached = S.rawPlan && JSON.stringify(trimPlan(p, addDays(localISO(), -14))) === JSON.stringify(S.rawPlan);
     // Keep two weeks back on the phone; the repo keeps everything.
     setPlan(trimPlan(p, addDays(localISO(), -14)));
+    if (!sameAsCached) noteChanges(before);
+    await ready;
     S.planMeta = { at: Date.now(), ok: true, why: "" };
     save(KEYS.planMeta, S.planMeta);
     return { ok: true };
   } catch (e) {
+    await ready;
     S.planMeta = { at: S.planMeta.at, ok: false, why: e.message || "offline" };
     save(KEYS.planMeta, S.planMeta);
     return { ok: false, why: S.planMeta.why };

@@ -15,6 +15,8 @@ export const KEYS = {
   // added by v3 (unknown to the old app, which ignores them)
   remote: "jj-remote-sessions",
   discarded: "jj-session-discarded",
+  readiness: "jj-readiness",
+  changes: "jj-plan-changes",
 };
 
 export const load = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
@@ -38,13 +40,13 @@ const SEED = {
 
 export const S = {
   blockState: null, history: [], rawPlan: null, plan: null, planMeta: null, cfg: null,
-  session: null, remote: null,
+  session: null, remote: null, readiness: null, planChanges: null,
   timer: null, restBar: null, undo: null,
   ui: {
     tab: "today", selectedDate: null, showSettings: false, syncMsg: "", planOpen: false,
     openMove: null, editKg: {}, editReps: {}, editRpe: {}, rpeConfirmed: {}, editSym: {},
     editM: {}, editSecs: {},
-    editing: null, keypad: null, grpOpen: {}, noteOpen: {},
+    editing: null, keypad: null, grpOpen: {}, noteOpen: {}, noteEdit: null,
     timerMode: null, setupVals: { work: 180, rest: 60, rounds: 6, amrap: 14 },
     finishReport: null, liftDetail: null, logOpen: {}, stale: false, chartTip: {}, metric: "kg",
   },
@@ -57,6 +59,9 @@ export function boot(today) {
   S.planMeta = load(KEYS.planMeta, { at: null, ok: null, why: "" });
   S.cfg = load(KEYS.cfg, { owner: "jamiejones2766", repo: "session", token: "" });
   S.remote = load(KEYS.remote, { at: null, files: {} });
+  S.readiness = load(KEYS.readiness, null);
+  S.planChanges = load(KEYS.changes, null);
+  if (!S.blockState.notes || typeof S.blockState.notes !== "object") S.blockState.notes = {};
   setPlan(load(KEYS.plan, null), false);
   const live = load(KEYS.live, null);
   S.session = hasContent(live) ? live : newSession(today);

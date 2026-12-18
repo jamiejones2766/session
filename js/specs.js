@@ -19,7 +19,7 @@ export function findBlock(date, bid) {
 
 export function moveSpec(m, block) {
   const rx = prescription(block, m);
-  return { id: m.id, name: m.name, spinal: !!m.spinal, kg: rx.kg ?? m.kg, reps: rx.reps, m: null, secs: null, step: kgStep(m, m.kg), rx, lib: m, station: false, bid: block?.bid || "" };
+  return { id: m.id, name: m.name, spinal: !!m.spinal, kg: rx.kg ?? m.kg, reps: rx.reps, m: null, secs: null, step: kgStep(m, m.kg), rx, lib: m, station: false, bid: block?.bid || "", cue: coachCue(m.id, block) };
 }
 
 export function stationSpec(b) {
@@ -35,7 +35,7 @@ export function stationSpec(b) {
     m: hasM ? +(b.m ?? b.metres) : (!hasSecs && !hasReps ? 0 : null),
     secs: hasSecs ? +(b.secs ?? b.time) : null,
     step: +b.step || kgStep(null, kg), mStep: +b.m_step || 5,
-    rx: prescription(b, { sets: 1, reps: 1 }), lib: null, station: true, bid: b.bid || "",
+    rx: prescription(b, { sets: 1, reps: 1 }), lib: null, station: true, bid: b.bid || "", cue: coachCue(id, b),
   };
 }
 
@@ -59,4 +59,11 @@ export function current(spec) {
     confirmed: !!u.rpeConfirmed[spec.id],
     sym: u.editSym[spec.id] ?? null,
   };
+}
+
+/** Coach cue for a lift: the day's block `cue` wins, else plan.movements[].cue. */
+export function coachCue(id, block) {
+  if (block && block.cue) return String(block.cue);
+  const pm = Array.isArray(S.rawPlan?.movements) ? S.rawPlan.movements.find((x) => x && x.id === id) : null;
+  return pm && pm.cue ? String(pm.cue) : "";
 }

@@ -4,6 +4,7 @@ import { expandRoutines, assignBlockIds, mergeMovements, prescription, trimPlan,
 import { newSession, addSet, editSet, deleteSet, toggleStep, findStep, isStale, ensureToday, sessionMinutes, buildReport, sessionPath, legacyPath, DEBOUNCE_MS } from "../js/session.js";
 import { mergeHistory, liftHistory, suggestNext, symptomTrend, describeSets } from "../js/history.js";
 import { amrapElapsed } from "../js/timers.js";
+import { planCheck, diffPlans, readinessView, stationId } from "../js/insights.js";
 
 const results = [];
 function test(name, fn) {
@@ -200,6 +201,70 @@ test("AMRAP splits exclude pause time", () => {
   eq(fmt(80), "1:20");
 });
 
+
+/* ── planned vs done ── */
+const dayFx = () => expandRoutines({ days: { "2026-12-18": { title: "Lower", blocks: [
+  { type: "note", text: "x" },
+  { type: "step", label: "Warm-up", secs: 300 },
+  { type: "movement", id: "dl", sets: 3, reps: 5, kg: 80 },
+  { type: "station", label: "Sled Push", sets: 2, m: 25, kg: 150 },
+] } } }).days["2026-12-18"];
+const MV = [{ id: "dl", name: "Deadlift", kg: 80, reps: 5, sets: 3, spinal: true }];
+const S1 = (sets, steps = [], extra = {}) => ({ date: "2026-12-18", sets, steps, rounds: [], ...extra });
+const dl = (kg, sym = 0) => ({ id: "dl", kg, reps: 5, rpe: 7, sym, spinal: true });
+test("planCheck: everything as prescribed is done", () => {
+  const day = dayFx();
+  const warm = day.blocks.find((b) => b.label === "Warm-up");
+  const c = planCheck(day, [S1([dl(80), dl(80), dl(80), { id: "sledpush", kg: 150 }, { id: "sledpush", kg: 150 }], [{ key: "2026-12-18:1", block_id: warm.bid, label: "Warm-up" }])], "2026-12-18", MV);
+  eq([c.status, c.planned_sets, c.done_sets, c.planned_steps, c.done_steps], ["done", 5, 5, 1, 1]);
+  eq(c.lifts.map((l) => l.status), ["done", "done"]);
+  eq(stationId({ label: "Sled Push" }), "sledpush");
+});
+test("planCheck: fewer sets or lighter than plan is modified; sym 3 is stopped; nothing is missed", () => {
+  const day = dayFx();
+  eq(planCheck(day, [S1([dl(80), dl(80)])], "2026-12-18", MV).status, "partial");
+  const light = planCheck(day, [S1([dl(75), dl(75), dl(75)])], "2026-12-18", MV);
+  eq(light.lifts[0].status, "partial");
+  eq(light.lifts[0].top_kg, 75);
+  eq(planCheck(day, [S1([dl(80), dl(80, 3)])], "2026-12-18", MV).status, "stopped");
+  eq(planCheck(day, [S1([dl(80)], [], { back: "stop" })], "2026-12-18", MV).status, "stopped");
+  eq(planCheck(day, [], "2026-12-18", MV).status, "missed");
+  const allLifts = [dl(80), dl(80), dl(80), { id: "sledpush", kg: 150 }, { id: "sledpush", kg: 150 }];
+  eq(planCheck(day, [S1(allLifts)], "2026-12-18", MV).status, "done", "unticked warm-up step must not downgrade a lifting day");
+  const runDay = expandRoutines({ days: { d: { blocks: [{ type: "step", label: "Run", bid: "r" }, { type: "step", label: "Strides", bid: "s" }] } } }).days.d;
+  eq(planCheck(runDay, [S1([], [{ key: "2026-12-18:0", block_id: "r", label: "Run" }])], "2026-12-18", MV).status, "partial");
+});
+test("planCheck pools split sessions and lists off-plan lifts", () => {
+  const c = planCheck(dayFx(), [S1([dl(80), dl(80)]), S1([dl(80), { id: "curl", kg: 10 }])], "2026-12-18", MV);
+  eq(c.lifts[0].done, 3);
+  eq(c.extra, ["curl"]);
+});
+
+/* ── plan refresh diff ── */
+test("diffPlans: changed prescription, added and removed blocks, title, by stable id", () => {
+  const raw = () => ({ days: { "2026-12-18": { title: "Lower", blocks: [{ type: "movement", id: "dl", sets: 3, reps: 6 }, { type: "station", label: "Wall Ball", reps: 20 }, { type: "note", text: "a" }] }, "2026-12-01": { title: "old", blocks: [] } } });
+  const a = expandRoutines(raw());
+  const r2 = raw();
+  r2.days["2026-12-18"].title = "Lower (short)";
+  r2.days["2026-12-18"].blocks = [{ type: "step", label: "Extra warm-up" }, { type: "movement", id: "dl", sets: 3, reps: 5 }, { type: "note", text: "b" }, { type: "station", label: "Sled Push", m: 25 }];
+  r2.days["2026-12-01"].title = "changed but out of window";
+  const d = diffPlans(a, expandRoutines(r2), "2026-12-18", "2026-12-25", MV);
+  eq(d.length, 1);
+  eq(d[0].items, ["Title: Lower → Lower (short)", "Added Extra warm-up", "Deadlift: 3×6 → 3×5", "Coach note updated", "Added Sled Push (25 m)", "Removed Wall Ball"]);
+  eq(diffPlans(a, expandRoutines(raw()), "2026-12-18", "2026-12-25", MV), [], "identical plans");
+});
+
+/* ── readiness ── */
+test("readinessView reads the coach's daily file: verdict, headline, flags from checks", () => {
+  eq(readinessView(null), null);
+  const v = readinessView({ date: "2026-12-18", generated_at: "2026-12-18T07:27:48Z", hrv_ms: 57, hrv_7d_avg_ms: 57.9, rhr_bpm: 49, sleep_min: 373, sleep_score: 71, verdict: "hold", headline: "Hold: easy work as planned", reasons: ["2 nights under 6 h"], checks: { hrv_below_45: false, rhr_50_or_more: false, two_plus_nights_under_6h: true }, context: null });
+  eq([v.hrv, v.hrvAvg, v.rhr, v.sleepMin, v.sleepScore, v.verdict, v.tone], [57, 57.9, 49, 373, 71, "hold", "warn"]);
+  eq([v.flags.hrvLow, v.flags.rhrHigh, v.flags.sleepLow], [false, false, true]);
+  eq([v.headline, v.reasons, v.context], ["Hold: easy work as planned", ["2 nights under 6 h"], ""]);
+  ok(/^\d\d:\d\d$/.test(v.at), "time of day");
+  eq(readinessView({ verdict: "shorten", hrv_ms: 42 }).tone, "bad");
+  eq(readinessView({ verdict: "go", hrv_ms: 60, rhr_bpm: 46, sleep_min: 450 }).tone, "ok");
+});
 /* ── report ── */
 const pass = results.filter((r) => r[0]).length;
 document.getElementById("sum").innerHTML = `<b class="${pass === results.length ? "ok" : "bad"}">${pass}/${results.length} passed</b>`;
