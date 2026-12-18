@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-18",
+ "sets": [],
+ "rounds": [],
+ "steps": [
+  {
+   "key": "2026-12-18:1",
+   "label": "Easy run 35 min",
+   "spinal": false,
+   "rpe": 5,
+   "sym": null,
+   "t": 1797594959472,
+   "block_id": "step:easy-run-35-min",
+   "secs": 2100
+  },
+  {
+   "key": "2026-12-18:2",
+   "label": "6 x 20 s strides",
+   "spinal": false,
+   "rpe": null,
+   "sym": null,
+   "t": 1797594960086,
+   "block_id": "step:6-x-20-s-strides",
+   "secs": 360
+  }
+ ],
+ "pauses": [],
+ "rpe": 4,
+ "back": "fine",
+ "notes": "Ran out of time ",
+ "finished": "2026-12-18T11:56:14.212Z",
+ "file": "data/sessions/2026-12-18-11-56-14-7l75.json",
+ "plan_check": {
+  "status": "done",
+  "planned_sets": 0,
+  "done_sets": 0,
+  "planned_steps": 2,
+  "done_steps": 2,
+  "lifts": [],
+  "extra": []
+ },
+ "synced": true
+}
