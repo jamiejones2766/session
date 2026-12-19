@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T07:42:04Z",
+  "source": "Garmin via athletedata (garmin_get_hrv, garmin_get_sleep, get_daily_metrics)",
+  "hrv_ms": 55,
+  "hrv_7d_avg_ms": 57.9,
+  "rhr_bpm": 48,
+  "sleep_min": 312,
+  "sleep_score": 54,
+  "sleep_7d_mean_min": 387.0,
+  "sleep_shortest_7d_min": 312,
+  "nights_under_6h_7d": 3,
+  "acwr": 0.75,
+  "verdict": "info_only",
+  "headline": "Info only: Tignes ski trip at altitude, rules not applied (would be Hold)",
+  "reasons": [
+    "3 nights under 6 h in the last 7 (15 Dec 5h13, 17 Dec 5h34, 19 Dec 5h12)"
+  ],
+  "checks": {
+    "hrv_below_45": false,
+    "rhr_50_or_more": false,
+    "sleep_7d_mean_below_380": false,
+    "any_night_below_300": false,
+    "two_plus_nights_under_6h": true,
+    "acwr_above_1_3": false
+  },
+  "context": "Tignes ski trip at ~2,100 m altitude: readiness numbers are informational only",
+  "rules": "shorten = HRV <45 ms or RHR >=50 (run days: cut to the short version; gym days: halve the main set). hold = sleep 7-day mean <380 min, any night <300 min, 2+ nights <6 h in last 7, or ACWR >1.3 (keep easy sessions, no intensity, no load increases). Both can apply; shorten wins on the day's volume. Symptom >2 is logged in the app, not here."
+}
