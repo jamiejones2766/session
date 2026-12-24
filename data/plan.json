@@ -1,5 +1,5 @@
 {
-  "week": "PLAN 11 - 26 DEC 2026 - OLYMPIA BLOCK, PRE-TIGNES + TIGNES. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (new PB; stretch sub-1:23:30, floor beat Birmingham 1:26:39). No other races before Olympia (Hybrid Games dropped 11 Dec). Block plan: project doc claude/Olympia_2027_Block_Plan.md. PRE-TIGNES (no load-finding, just train): Fri 11 lower at RAW (done) / Sat 12 upper at a normal gym / Sun 13 easy run 40 optional / Mon 14 easy 40 / Tue 15 lower (swapped for DOMS) / Wed 16 upper at RAW / Thu 17 off / Fri 18 easy 35 + strides (moved from Thu). TIGNES 19-26 Dec: no plan. NEXT: strength block from Sun 27 Dec - 4 wks volume, then 4 wks heavy to 21 Feb, then 6 wks run build from 22 Feb. No gym testing: progress is read from logged working sets. Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: deadlift machine belt on at effort 7+ only. Weighted accessories are set-logger lifts (kg x reps). ELBOWS: neutral grip only for pull-ups, pulldowns and curls.",
+  "week": "PLAN 27 DEC 2026 - 3 JAN 2027 - OLYMPIA BLOCK, VOLUME WEEK 1 OF 4. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (stretch sub-1:23:30, floor beat Birmingham 1:26:39). Block plan: project doc claude/Olympia_2027_Block_Plan.md. Sun 27 off / Mon 28 lower / Tue 29 easy 20 / Wed 30 upper / Thu 31 4x4 min / Fri 1 hybrid / Sat 2 easy 25 / Sun 3 off. Running about 14 km (then 16, 18, 18). Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: belt on at effort 7+ only (deadlift machine, cleans). ELBOWS: neutral grip only for pull-ups, pulldowns and curls.",
   "anchors": {
     "set_on": "2026-09-27 (CP 266->292 after Preston 10k; threshold pace 5:15->5:00; LTHR 178 confirmed; max HR 194)",
     "source": "CP 292 = Stryd auto-CP after Preston 10k 27 Sep: chip 49:35, avg 288 W / NP 289 for ~50 min, on legs 2 days off the wk1 chain (not tapered), hilly (96 m) and windy (17.5 km/h mean). Hill/wind watts are real work, so NOT discounted for CP. Adopted 27 Sep. Verification: Thu 1 Oct 3x10 @ 280-288 W - HR >182 in rep 2 at <=285 W drops the TRAINING anchor to 285. LTHR 178 confirmed on steady effort (km 3-6 at 174-177, 45-min best HR 177.6).",
@@ -5445,6 +5445,352 @@
           "rpe": true
         }
       ]
+    },
+    "2026-12-27": {
+      "title": "Rest",
+      "rpe": "0",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "SUN 27 DEC. Off, day after travelling home. Check back symptom and shins this morning. First home night's HRV and sleep decide whether Monday goes as written."
+        }
+      ]
+    },
+    "2026-12-28": {
+      "title": "Lower - volume week 1",
+      "rpe": "7",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "MON 28 DEC. OLYMPIA BLOCK, VOLUME WEEK 1. PURPOSE: restart lifting at the pre-Tignes loads. Loads are held on purpose; if sets feel effort 6 or below, go up next week, not today. Symptom RPE >2 = stop that lift. Missing symptom log = 0. Morning-read rule: HRV <45 or RHR >=50 = shorten the session. Keep pads and bars off the shins."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 8 min",
+          "detail": "4 min easy bike, glute bridge 2x10, dead bug 2x6/side, bodyweight squat 2x8. Then warm-up sets, not logged.",
+          "secs": 480
+        },
+        {
+          "type": "movement",
+          "id": "dlmachine",
+          "sets": 3,
+          "reps": 8,
+          "kg": 80,
+          "effort": "7",
+          "rest": 120,
+          "cue": "Belt on. Same as 15 Dec."
+        },
+        {
+          "type": "movement",
+          "id": "beltsquat",
+          "sets": 3,
+          "reps": 8,
+          "kg": 100,
+          "effort": "7",
+          "rest": 120,
+          "cue": "2 s lowering."
+        },
+        {
+          "type": "movement",
+          "id": "hipthrust",
+          "sets": 3,
+          "reps": 8,
+          "kg": 20,
+          "effort": "6",
+          "rest": 90,
+          "cue": "Ribs down, finish with the glutes, not the lower back."
+        },
+        {
+          "type": "movement",
+          "id": "splitsquat",
+          "sets": 2,
+          "reps": 6,
+          "kg": 0,
+          "effort": "7",
+          "rest": 90,
+          "cue": "Per side, bodyweight. Was effort 7-8 on 15 Dec."
+        },
+        {
+          "type": "station",
+          "id": "sandbaglunge",
+          "label": "Sandbag lunges 3 x 40 m",
+          "kg": 20,
+          "m": 40,
+          "sets": 3,
+          "rest": 90,
+          "effort": "6-7",
+          "spinal": true,
+          "cue": "Steady, tall chest. First thing to drop if the legs are heavy."
+        }
+      ]
+    },
+    "2026-12-29": {
+      "title": "Easy run 20 min",
+      "rpe": "3",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "TUE 29 DEC. PURPOSE: easy volume the day after lower (about 3 km of the week's 14). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
+        },
+        {
+          "type": "step",
+          "label": "Easy run 20 min",
+          "detail": "210-230 W. HR check only.",
+          "secs": 1200,
+          "rpe": true
+        }
+      ]
+    },
+    "2026-12-30": {
+      "title": "Upper - volume week 1",
+      "rpe": "7",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "WED 30 DEC. PURPOSE: upper volume, DB bench first. If time runs short, drop the arms, never the external rotation. LOGGING: plates on both horns combined; pin stack = stack number; DBs = kg per DB. SHOULDERS: never out-to-the-side-and-rotated-back; press slightly in front of the face; stop where the elbows would go behind the ears. ELBOWS: neutral grip only for pull-ups, pulldown and curls."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 6 min",
+          "detail": "3 min easy row, band pull-apart 2x15 (chest height), band row 2x15. No band dislocates.",
+          "secs": 360
+        },
+        {
+          "type": "movement",
+          "id": "dbbench",
+          "sets": 3,
+          "reps": 8,
+          "kg": 26,
+          "effort": "7",
+          "rest": 120,
+          "cue": "Lower to chest height, elbows about 45 degrees. Do external rotation in the rests."
+        },
+        {
+          "type": "movement",
+          "id": "dber",
+          "sets": 2,
+          "reps": 15,
+          "kg": 2,
+          "effort": "6",
+          "rest": 0,
+          "cue": "Per side. Done in the rests between bench sets."
+        },
+        {
+          "type": "movement",
+          "id": "chestpress",
+          "sets": 3,
+          "reps": 8,
+          "kg": 45,
+          "effort": "7",
+          "rest": 120,
+          "cue": "One step up from 40."
+        },
+        {
+          "type": "movement",
+          "id": "latpull",
+          "sets": 3,
+          "reps": 8,
+          "kg": 50,
+          "effort": "7",
+          "rest": 120,
+          "cue": "Neutral handle, to the front only."
+        },
+        {
+          "type": "movement",
+          "id": "shpress",
+          "sets": 3,
+          "reps": 8,
+          "kg": 35,
+          "effort": "7",
+          "rest": 90,
+          "cue": "One step up from 30. Slightly in front of the face."
+        },
+        {
+          "type": "movement",
+          "id": "dblatraise",
+          "sets": 2,
+          "reps": 15,
+          "kg": 5,
+          "effort": "6",
+          "rest": 60,
+          "cue": "Shoulder height only, slow."
+        },
+        {
+          "type": "movement",
+          "id": "csrow",
+          "sets": 3,
+          "reps": 10,
+          "kg": 40,
+          "effort": "7",
+          "rest": 90,
+          "cue": "Chest on the pad."
+        },
+        {
+          "type": "movement",
+          "id": "pullup",
+          "sets": 3,
+          "reps": 5,
+          "kg": 0,
+          "effort": "7",
+          "rest": 90,
+          "cue": "Neutral grip, bodyweight."
+        },
+        {
+          "type": "movement",
+          "id": "pushdown",
+          "sets": 2,
+          "reps": 12,
+          "kg": 15,
+          "effort": "7",
+          "rest": 60,
+          "cue": "Cut first if short of time."
+        },
+        {
+          "type": "movement",
+          "id": "cablecurl",
+          "sets": 2,
+          "reps": 12,
+          "kg": 12.5,
+          "effort": "7",
+          "rest": 60,
+          "cue": "Rope, neutral grip. Cut first if short of time."
+        }
+      ]
+    },
+    "2026-12-31": {
+      "title": "4 x 4 min run",
+      "rpe": "8",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "THU 31 DEC. PURPOSE: lift the VO2max ceiling (Garmin VO2max 52 to 49 since October while CP held). About 7 km. Steer by power: 305-320 W, start rep 1 at 305. HR lags in a 4 min rep, so don't chase it. If rep 3 can't hold 305 W, stop there and cool down. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run. SWAP for 25 min easy at 210-230 W if the shins fail, HRV <45, RHR >=50, or 2+ nights under 6 h in the last 7. Easy running takes priority over this session if the week gets squeezed."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 10 min + 3 strides",
+          "detail": "Easy, 210-230 W.",
+          "secs": 600
+        },
+        {
+          "type": "interval",
+          "label": "4 x 4 min at 305-320 W, 3 min easy jog about 210 W",
+          "work": 240,
+          "rest": 180,
+          "rounds": 4
+        },
+        {
+          "type": "step",
+          "label": "Log the 4 x 4 effort",
+          "detail": "Overall effort for the four reps.",
+          "rpe": true
+        },
+        {
+          "type": "step",
+          "label": "Cool-down 5 min",
+          "detail": "Easy.",
+          "secs": 300
+        }
+      ]
+    },
+    "2027-01-01": {
+      "title": "Hybrid - volume week 1",
+      "rpe": "6",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "FRI 1 JAN. Check RAW is open. If it is shut, move this to Sat 2 and the easy run to Sun 3. PURPOSE: bring back the power lifts light and fast, then strength into a station. Push press and clean loads are STARTING GUESSES, no logged numbers: if set 1 is effort 5 or below go up one step, if 8+ come down one. Nothing here is a grind. Effort AND symptom on every set. Symptom RPE >2 = stop that lift. Missing symptom log = 0."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 8 min",
+          "detail": "4 min easy row, glute bridge 2x10, dead bug 2x6/side, then empty-bar push press and hang clean 2x5 each.",
+          "secs": 480
+        },
+        {
+          "type": "movement",
+          "id": "hangclean",
+          "sets": 3,
+          "reps": 5,
+          "kg": 40,
+          "effort": "6",
+          "rest": 120,
+          "cue": "From above the knee, never the floor. Fast, not heavy. Belt only at effort 7+."
+        },
+        {
+          "type": "movement",
+          "id": "pushpress",
+          "sets": 3,
+          "reps": 5,
+          "kg": 30,
+          "effort": "6",
+          "rest": 120,
+          "cue": "Only as high as you can lock out without the back arching or ribs flaring. Any shoulder apprehension = stop. Use DBs if the bar position bothers you."
+        },
+        {
+          "type": "movement",
+          "id": "dbsnatch",
+          "sets": 3,
+          "reps": 10,
+          "kg": 15,
+          "effort": "6",
+          "rest": 90,
+          "cue": "10 total, 5 per arm. Race weight."
+        },
+        {
+          "type": "step",
+          "label": "Pairing: 3 rounds",
+          "detail": "Belt squat x 5, straight into 25 m sled pull, then rest 2 min. Log each on the two cards below."
+        },
+        {
+          "type": "movement",
+          "id": "beltsquat",
+          "sets": 3,
+          "reps": 5,
+          "kg": 80,
+          "effort": "6",
+          "rest": 0,
+          "cue": "Lighter than Monday. Straight into the sled."
+        },
+        {
+          "type": "station",
+          "id": "sledpull",
+          "label": "Sled pull 3 x 25 m",
+          "kg": 103,
+          "m": 25,
+          "sets": 3,
+          "rest": 120,
+          "effort": "6-7",
+          "spinal": true,
+          "cue": "Race weight, 103 kg including the sled. Legs and hips, not the lower back."
+        }
+      ]
+    },
+    "2027-01-02": {
+      "title": "Easy run 25 min",
+      "rpe": "3",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "SAT 2 JAN. PURPOSE: easy volume, about 4 km, brings the week to about 14 km. This becomes the long run as the weekly total climbs (16 km next week, then 18). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
+        },
+        {
+          "type": "step",
+          "label": "Easy run 25 min",
+          "detail": "210-230 W. HR check only.",
+          "secs": 1500,
+          "rpe": true
+        }
+      ]
+    },
+    "2027-01-03": {
+      "title": "Rest",
+      "rpe": "0",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "SUN 3 JAN. Off. Week 2 (from Mon 4 Jan): 16 km, threshold instead of 4 x 4, add load where every set was effort 6 or below with symptom 0."
+        }
+      ]
     }
   },
   "routines": {
@@ -5970,6 +6316,30 @@
       "sets": 2,
       "spinal": false,
       "step": 1
+    },
+    {
+      "id": "hangclean",
+      "name": "Hang Power Clean (total bar kg)",
+      "kg": 40,
+      "reps": 5,
+      "sets": 3,
+      "spinal": true
+    },
+    {
+      "id": "pushpress",
+      "name": "Push Press (total bar kg)",
+      "kg": 30,
+      "reps": 5,
+      "sets": 3,
+      "spinal": true
+    },
+    {
+      "id": "dbsnatch",
+      "name": "DB Snatch (kg of DB, total reps)",
+      "kg": 15,
+      "reps": 10,
+      "sets": 3,
+      "spinal": true
     }
   ]
 }
