@@ -1,5 +1,5 @@
 {
-  "week": "PLAN 27 DEC 2026 - 3 JAN 2027 - OLYMPIA BLOCK, VOLUME WEEK 1 OF 4. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (stretch sub-1:23:30, floor beat Birmingham 1:26:39). Block plan: project doc claude/Olympia_2027_Block_Plan.md. Sun 27 off / Mon 28 lower / Tue 29 easy 20 / Wed 30 upper / Thu 31 4x4 min / Fri 1 hybrid / Sat 2 easy 25 / Sun 3 off. Running about 14 km (then 16, 18, 18). Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: belt on at effort 7+ only (deadlift machine, cleans). ELBOWS: neutral grip only for pull-ups, pulldowns and curls.",
+  "week": "PLAN 27 DEC 2026 - 3 JAN 2027 - OLYMPIA BLOCK, VOLUME WEEK 1 OF 4. A race: HYROX London Olympia, Men's Open solo, Fri 30 Apr 2027. TARGET: sub-1:25 (stretch sub-1:23:30, floor beat Birmingham 1:26:39). Block plan: project doc claude/Olympia_2027_Block_Plan.md. Sun 27 off / Mon 28 lower / Tue 29 easy 30 / Wed 30 upper / Thu 31 4x4 min / Fri 1 hybrid / Sat 2 easy 25 / Sun 3 off. Running about 15.5 km (then 16, 18, 18). Reserve deload only if a trigger fires. LOGGING RULE: plate-loaded machines = plates on the horns only; pin-stack machines = stack number. BELT RULE: belt on at effort 7+ only (deadlift machine, cleans). ELBOWS: neutral grip only for pull-ups, pulldowns and curls.",
   "anchors": {
     "set_on": "2026-09-27 (CP 266->292 after Preston 10k; threshold pace 5:15->5:00; LTHR 178 confirmed; max HR 194)",
     "source": "CP 292 = Stryd auto-CP after Preston 10k 27 Sep: chip 49:35, avg 288 W / NP 289 for ~50 min, on legs 2 days off the wk1 chain (not tapered), hilly (96 m) and windy (17.5 km/h mean). Hill/wind watts are real work, so NOT discounted for CP. Adopted 27 Sep. Verification: Thu 1 Oct 3x10 @ 280-288 W - HR >182 in rep 2 at <=285 W drops the TRAINING anchor to 285. LTHR 178 confirmed on steady effort (km 3-6 at 174-177, 45-min best HR 177.6).",
@@ -5525,18 +5525,18 @@
       ]
     },
     "2026-12-29": {
-      "title": "Easy run 20 min",
+      "title": "Easy run 30 min",
       "rpe": "3",
       "blocks": [
         {
           "type": "note",
-          "text": "TUE 29 DEC. PURPOSE: easy volume the day after lower (about 3 km of the week's 14). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
+          "text": "TUE 29 DEC. PURPOSE: easy volume the day after lower (about 4.5 km of the week's ~15.5; lengthened from 20 min on 26 Dec). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
         },
         {
           "type": "step",
-          "label": "Easy run 20 min",
+          "label": "Easy run 30 min",
           "detail": "210-230 W. HR check only.",
-          "secs": 1200,
+          "secs": 1800,
           "rpe": true
         }
       ]
@@ -5771,7 +5771,7 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SAT 2 JAN. PURPOSE: easy volume, about 4 km, brings the week to about 14 km. This becomes the long run as the weekly total climbs (16 km next week, then 18). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
+          "text": "SAT 2 JAN. PURPOSE: easy volume, about 4 km, brings the week to about 15.5 km. This becomes the long run as the weekly total climbs (16 km next week, then 18). 210-230 W governs. HR is a check only: back off only if HR >158 AND power >230 W together. SHINS (bruised by ski guards): hop test first. Sharp pain or one sore spot on the bone = no run."
         },
         {
           "type": "step",
