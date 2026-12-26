@@ -5788,7 +5788,42 @@
       "blocks": [
         {
           "type": "note",
-          "text": "SUN 3 JAN. Off. Week 2 (from Mon 4 Jan): 16 km, threshold instead of 4 x 4, add load where every set was effort 6 or below with symptom 0."
+          "text": "SUN 3 JAN. Off. Week 2 (from Mon 4 Jan): 16 km, 3 x 8 min threshold instead of 4 x 4 (Thu 7 Jan, already in the plan), add load where every set was effort 6 or below with symptom 0."
+        }
+      ]
+    },
+    "2027-01-07": {
+      "title": "Threshold 3 x 8 min",
+      "rpe": "7",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "THU 7 JAN. PURPOSE: hold threshold power for longer than a race km, so each race km costs less. First of the 8 min rep ladder; about 7.5 km. Steer by power: 263-268 W, the same power as the 5 x 1 km on 20 Nov (HR 164-174), so it is a like-for-like start. HR over 178 in any rep = drop 10 W for the rest. NEXT TIME: +3 to 5 W only if rep 3 stays at HR 174 or below and effort is 7 or less; otherwise repeat the same power. SWAP for 30 min easy at 210-230 W if HRV <45, RHR >=50, or the morning read says hold. Easy running takes priority over this session if the week gets squeezed."
+        },
+        {
+          "type": "step",
+          "label": "Warm-up 10 min + 3 strides",
+          "detail": "Easy, 210-230 W.",
+          "secs": 600
+        },
+        {
+          "type": "interval",
+          "label": "3 x 8 min at 263-268 W, 2 min easy jog or walk",
+          "work": 480,
+          "rest": 120,
+          "rounds": 3
+        },
+        {
+          "type": "step",
+          "label": "Log the 3 x 8 effort",
+          "detail": "Overall effort. Note average power and HR for each rep.",
+          "rpe": true
+        },
+        {
+          "type": "step",
+          "label": "Cool-down 5 min",
+          "detail": "Easy.",
+          "secs": 300
         }
       ]
     }
