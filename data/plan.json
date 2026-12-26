@@ -5508,7 +5508,7 @@
           "kg": 0,
           "effort": "7",
           "rest": 90,
-          "cue": "Per side, bodyweight. Was effort 7-8 on 15 Dec."
+          "cue": "Per side, bodyweight. Was effort 7-8 on 15 Dec. First thing to drop if the legs are heavy, not the lunges."
         },
         {
           "type": "station",
@@ -5520,7 +5520,7 @@
           "rest": 90,
           "effort": "6-7",
           "spinal": true,
-          "cue": "Steady, tall chest. First thing to drop if the legs are heavy."
+          "cue": "Steady, tall chest. Heavy legs are the point: keep these in. If short on legs or time, drop the split squats first, then cut to 2 x 40 m. Symptom RPE >2 = stop."
         }
       ]
     },
