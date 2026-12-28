@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T07:42:08Z",
+  "source": "Garmin via athletedata (garmin_get_hrv, garmin_get_sleep, get_daily_metrics)",
+  "hrv_ms": null,
+  "hrv_7d_avg_ms": null,
+  "rhr_bpm": null,
+  "sleep_min": null,
+  "sleep_score": null,
+  "sleep_7d_mean_min": 448.6,
+  "sleep_shortest_7d_min": 317,
+  "nights_under_6h_7d": 2,
+  "acwr": 0.83,
+  "verdict": "pending_sync",
+  "headline": "Last night hasn't synced from Garmin yet: open Garmin Connect, then refresh",
+  "reasons": [
+    "Last night (28 Dec) has not synced, so HRV, RHR, last night's sleep and the shorten check are unknown; sleep figures cover the 5 synced nights 22-27 Dec.",
+    "2 nights under 6 h in the last 7 already (22 Dec 5h51, 26 Dec 5h17), so hold applies whatever last night shows."
+  ],
+  "checks": {
+    "hrv_below_45": false,
+    "rhr_50_or_more": false,
+    "sleep_7d_mean_below_380": false,
+    "any_night_below_300": false,
+    "two_plus_nights_under_6h": true,
+    "acwr_above_1_3": false
+  },
+  "context": "Excluded from sleep checks: 25 Dec (cut-off Garmin record, confirmed by JJ)",
+  "rules": "shorten = HRV <45 ms or RHR >=50 (run days: cut to the short version; gym days: halve the main set). hold = sleep 7-day mean <380 min, any night <300 min, 2+ nights <6 h in last 7, or ACWR >1.3 (keep easy sessions, no intensity, no load increases). Both can apply; shorten wins on the day's volume. Symptom >2 is logged in the app, not here."
+}
